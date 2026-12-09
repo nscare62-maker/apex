@@ -1,92 +1,348 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>APEXORA.TECH – Your Vision. Our Innovation.</title>
-<meta name="description" content="APEXORA.TECH builds websites and web apps, Canva designs. Your vision. Our innovation.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<meta name="description" content="APEXORA.TECH — 3D Digital Engineering Studio for Web Development, Mobile Apps, APK Packaging & Deployment, and Game Development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="lock">
-<div id="intro"><video id="iv" muted playsinline autoplay preload="auto" aria-label="APEXORA.TECH introduction"></video><button id="skip">Skip intro</button></div>
+<body class="loading">
+<!-- Initial Page Loading Event Screen showing letter A -->
+<div id="pageLoader" role="status" aria-live="polite" aria-label="Loading APEXORA.TECH">
+  <div class="loader-orbit" aria-hidden="true">
+    <span class="orbit-ring r1"></span>
+    <span class="orbit-ring r2"></span>
+    <div class="loader-a-wrap">
+      <span class="loader-a" aria-hidden="true">A</span>
+      <span class="loader-swoosh" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="loader-meta">
+    <span class="loader-brand">APEXORA<span class="accent">.TECH</span></span>
+    <div class="loader-bar"><span id="loaderBarFill"></span></div>
+    <span class="loader-pct mono" id="loaderPct">LOADING 0%</span>
+  </div>
+</div>
 
-<div id="pg"></div>
-<nav aria-label="Main"><div class="wrap">
-<div class="nv">
-<a class="brand" href="#home"><img id="nl" alt="APEXORA.TECH logo" width="48" height="48"><span>APEXORA.TECH</span></a>
-<ul class="links"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#service">Service</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#contact">Contact</a></li></ul>
-<div class="rt">
-<button class="ib" id="th" aria-label="Switch between dark and light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<a class="btn" href="#" data-enq>Start Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-<button class="ib" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div></div>
-<div id="mm"><a href="#home">Home</a><a href="#about">About</a><a href="#service">Service</a><a href="#highlights">Highlights</a><a href="#contact">Contact</a><a class="btn" href="#" data-enq>Start Project ↗</a></div>
-</div></nav>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="clickFxLayer" aria-hidden="true"></div>
+<div id="scroll-rail" aria-hidden="true"><span id="scroll-progress"></span></div>
+
+<header class="top-nav" id="topNav">
+  <div class="nav-inner">
+    <a class="brand" href="#services" aria-label="APEXORA.TECH Home">
+      <div class="brand-emblem">
+        <img id="navLogo" src="assets/logo.jpg" alt="APEXORA.TECH logo" width="44" height="44">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">APEXORA<span class="accent">.TECH</span></span>
+        <small class="brand-tag">YOUR VISION. OUR INNOVATION.</small>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#services" class="nav-link active" data-sec="services">Services</a>
+      <a href="#pricing" class="nav-link" data-sec="pricing">Pricing</a>
+      <a href="#team" class="nav-link" data-sec="team">Team</a>
+      <a href="#contact" class="nav-link" data-sec="contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#contact" data-select-service="Complete Dev Solutions">
+        <span>Start Project</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <button class="icon-btn" id="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" data-sec="services">01 · Video Services</a>
+    <a href="#pricing" data-sec="pricing">02 · Price Details</a>
+    <a href="#team" data-sec="team">03 · Employee Details</a>
+    <a href="#contact" data-sec="contact">04 · Contact Page</a>
+    <a class="btn btn-primary" href="#contact">Start Project</a>
+  </div>
+</header>
 
 <main>
-<section id="home"><div class="wrap">
-<div class="hero"><div>
-<h1>YOUR VISION.<span>OUR INNOVATION.</span></h1>
-<p>APEXORA.TECH builds websites and web apps and creates Canva designs, all from one team.</p>
-<div class="cta"><a class="btn" href="#service">Explore Services</a><a class="btn ghost" href="#" data-enq>Start Project</a></div></div>
-<div class="logo-card"><img id="hl" alt="APEXORA.TECH – Imagine. Innovate. Inspire."></div></div>
-</div></section>
+  <!-- =========================================================
+       SECTION 1: FULL-SCREEN 3D SCROLL VIDEO + SERVICES
+       ========================================================= -->
+  <section id="services" class="section-services">
+    <!-- Full-Screen 100vw x 100vh 3D Scroll-Scrubbed Video Theater (No Side Card) -->
+    <div class="scroll-theater" id="videoStage">
+      <div class="theater-sticky">
+        <div class="viewport-3d" id="viewport3d">
+          <canvas id="videoCanvas" width="1152" height="648" aria-label="APEXORA.TECH 3D Services Fullscreen Scroll Animation"></canvas>
+          <div class="viewport-vignette" aria-hidden="true"></div>
+        </div>
 
-<section id="about" class="alt"><div class="wrap">
-<h2>About APEXORA.TECH</h2>
-<p class="lead">A technology and creative solutions company working across software projects and Canva designs.</p>
-<div class="g2"><div class="card"><h3>Our Vision</h3><p><b>To build a world where no great idea remains just an idea.</b></p><p style="margin-top:12px">We envision a future where creativity meets technology without limitations. We aim to create an environment where individuals, entrepreneurs and businesses can transform their imagination into innovative digital experiences and real-world creations.</p></div>
-<div class="card"><h3>Our Mission</h3><p><b>We don’t just provide services; we bring possibilities to life.</b></p><p style="margin-top:12px">At APEXORA.TECH, our mission is to turn ideas into reality through the perfect combination of technology, design and creativity. From building digital platforms to crafting visual designs, we strive to make innovation accessible, meaningful and impactful.</p></div></div>
-<div class="card" style="margin-top:20px"><h3>Our Goals</h3><p><b>Building Ideas. Creating Possibilities. Shaping the Future.</b></p><ul style="margin:12px 0 0;padding-left:20px;color:var(--tx2)"><li>Transform ideas into reality.</li><li>Explore new technologies and creativity.</li><li>Deliver quality-driven solutions.</li><li>Build trust through every project.</li><li>Grow beyond boundaries.</li></ul></div>
-<h2 style="margin-top:72px">Company Officials</h2>
-<p class="lead">The people behind APEXORA.TECH.</p>
-<div class="offs" id="offs"></div>
-</div></section>
+        <!-- Opening Hero Overlay (smoothly fades out as user scrolls through full-screen video) -->
+        <div class="hero-overlay" id="heroOverlay">
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>FULL-SCREEN 3D INTERACTIVE SHOWCASE</span>
+          </div>
+          <h1 class="hero-title">
+            YOUR VISION.
+            <span class="gradient-text">OUR INNOVATION.</span>
+          </h1>
+          <p class="hero-sub">
+            Scroll to explore <strong>APEXORA.TECH</strong> services in 3D — Web Development, Mobile App Dev, APK Packaging &amp; Deployment, and Game Development.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="startScrollTourBtn" type="button">
+              <span>Explore 3D Services</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </button>
+            <a class="btn btn-glass" href="#pricing">View Price Details</a>
+          </div>
+        </div>
 
-<section id="service"><div class="wrap">
-<h2>Our Services</h2>
-<p class="lead">Two service categories with starting prices. Open Project Details for scope, workflow and deliverables.</p>
-<div class="tabs" role="tablist" id="tabs"></div>
-<div class="grid" id="sv" role="tabpanel"></div>
-<p class="note">All prices are starting prices in Indian Rupees (₹). The final quote depends on your requirements.</p>
-</div></section>
+        <!-- Minimal Translucent Bottom Dock (Scroll-Driven Only) -->
+        <div class="theater-bottom-dock">
+          <div class="dock-top-row">
+            <div class="hud-badge">
+              <span class="mono" id="hudStageTag">00 // TECH SOLUTIONS</span>
+              <span class="hud-sep">·</span>
+              <span class="mono" id="hudTimecode">00:00.0 / 00:15.0</span>
+            </div>
+            <div class="dock-actions">
+              <span class="click-hint mono">SCROLL TO ANIMATE · CLICK STAGE TO JUMP</span>
+            </div>
+          </div>
 
-<section id="highlights" class="alt"><div class="wrap">
-<h2>Highlights</h2>
-<p class="lead">Our services at a glance, followed by the project gallery.</p>
-<div class="stats" id="stats"></div>
-<h2 style="font-size:32px">Business Associates</h2>
-<p class="lead" style="margin-bottom:24px">Trusted partners working alongside APEXORA.TECH.</p>
-<article class="card assoc"><div id="zcl"></div><div class="ab"><h3>ZENVIX</h3><p>Premium personalized gifts, creative resin products, photo frames and customized design solutions.</p><a class="btn" href="#zenvix">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
-<div style="height:64px"></div>
-<h2 style="font-size:32px">Project Gallery</h2>
-<div class="tabs" id="gf" style="margin-top:18px"></div>
-<div class="gal" id="gal"></div>
-<h2 style="font-size:32px;margin-top:72px">Customer Reviews</h2>
-<form class="card rf" id="rf" novalidate aria-label="Add a review">
-<h3>Add your review</h3>
-<div class="rfg"><label>Name<input name="name" autocomplete="name" maxlength="60" required></label>
-<label>Email<input name="email" type="email" autocomplete="email" maxlength="100" required></label></div>
-<fieldset class="rs"><legend>Rating</legend><span class="rsb"><input type="radio" id="s5" name="stars" value="5"><label for="s5" title="5 stars">★</label><input type="radio" id="s4" name="stars" value="4"><label for="s4" title="4 stars">★</label><input type="radio" id="s3" name="stars" value="3"><label for="s3" title="3 stars">★</label><input type="radio" id="s2" name="stars" value="2"><label for="s2" title="2 stars">★</label><input type="radio" id="s1" name="stars" value="1"><label for="s1" title="1 star">★</label></span></fieldset>
-<label>Your review<textarea name="text" rows="2" maxlength="500" required></textarea></label>
-<div class="rfa"><button class="btn" type="submit">Post review</button><span id="rm" role="status"></span></div>
-</form>
-<div class="rv" id="rv" style="margin-top:20px"></div>
-</div></section>
+          <div class="video-progress-bar" aria-hidden="true">
+            <span id="videoProgressFill"></span>
+          </div>
 
-<section id="contact"><div class="wrap">
-<h2>Contact</h2>
-<p class="lead">Tell us what you want to build, design or engrave.</p>
-<div class="cg" id="cg"></div>
-<div class="band"><div><h3>Have an idea? Let’s build it.</h3><p>Tell us about your project and we’ll get back to you.</p></div><a class="btn" href="#" data-enq>START YOUR PROJECT</a></div>
-</div></section>
+          <div class="chapter-bar" role="tablist" aria-label="Video Service Chapters">
+            <button class="chapter-pill" data-chapter="0" type="button"><span>01</span> Web Development</button>
+            <button class="chapter-pill" data-chapter="1" type="button"><span>02</span> Mobile App Dev</button>
+            <button class="chapter-pill" data-chapter="2" type="button"><span>03</span> APK Packaging</button>
+            <button class="chapter-pill" data-chapter="3" type="button"><span>04</span> Game Development</button>
+            <button class="chapter-pill" data-chapter="4" type="button"><span>05</span> Complete Solutions</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Video Services Cards -->
+    <div class="wrap section-block" id="videoServicesGrid">
+      <div class="section-head reveal-3d">
+        <span class="eyebrow mono">01 // SERVICES IN THE VIDEO</span>
+        <h2>Complete Dev Solutions Under One Roof</h2>
+        <p class="lead">Every core capability showcased in our 3D reel—engineered with production architecture, clean UI, and transparent scope.</p>
+      </div>
+      <div class="video-services-grid" id="coreServicesContainer"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: PRICE DETAILS
+       ========================================================= -->
+  <section id="pricing" class="section-pricing">
+    <div class="wrap">
+      <div class="section-head reveal-3d">
+        <span class="eyebrow mono">02 // PRICE DETAILS</span>
+        <h2>Transparent Investment Plans</h2>
+        <p class="lead">Clear starting prices in Indian Rupees (₹) across our 4 core video services, plus our full APEXORA.TECH software &amp; creative price catalog.</p>
+      </div>
+
+      <!-- 4 Core Flagship Pricing Cards -->
+      <div class="pricing-grid" id="featuredPricingGrid"></div>
+      <p class="pricing-footnote">All prices shown are starting prices in Indian Rupees (₹). Final quotes are tailored cleanly to your modules, timeline, and custom requirements.</p>
+
+      <!-- Full Service Price Catalog Toggle & Tabs -->
+      <div class="catalog-drawer card-3d reveal-3d">
+        <div class="catalog-header">
+          <div>
+            <h3>Full APEXORA.TECH Service &amp; Price Directory</h3>
+            <p>Browse all 40 Software Systems, 60 Canva Creative Designs, and Live Deployed Projects with complete technical specs.</p>
+          </div>
+          <button type="button" class="btn btn-glass" id="toggleCatalogBtn" aria-expanded="false" aria-controls="catalogBody">
+            <span>Explore All 100+ Service Prices</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="catalogBody" class="catalog-body" hidden>
+          <div class="catalog-toolbar">
+            <div class="tabs" id="catalogTabs" role="tablist"></div>
+            <label class="search-box">
+              <span class="sr-only">Search services</span>
+              <input type="search" id="catalogSearch" placeholder="Search CRM, E-Commerce, APK, Resume, Logo...">
+            </label>
+          </div>
+          <div class="catalog-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: EMPLOYEE DETAILS
+       ========================================================= -->
+  <section id="team" class="section-team">
+    <div class="wrap">
+      <div class="section-head reveal-3d">
+        <span class="eyebrow mono">03 // EMPLOYEE DETAILS</span>
+        <h2>The People Behind APEXORA.TECH</h2>
+        <p class="lead">Meet our leadership, engineering, project management, HR, and robotics specialists driving every build from vision to launch.</p>
+      </div>
+
+      <div class="team-container" id="teamContainer"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: CONTACT PAGE
+       ========================================================= -->
+  <section id="contact" class="section-contact">
+    <div class="wrap">
+      <div class="section-head reveal-3d">
+        <span class="eyebrow mono">04 // CONTACT PAGE</span>
+        <h2>Launch Your Project With Us</h2>
+        <p class="lead">Tell us what you want to build, package, design, or deploy—reach out directly or submit your project brief below.</p>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Left: Direct Contact Channels -->
+        <div class="contact-channels">
+          <div class="contact-cards" id="contactCards"></div>
+
+          <div class="associate-banner card-3d reveal-3d">
+            <img src="assets/zenvix/zenvix-logo.jpg" alt="ZENVIX logo" width="68" height="68">
+            <div class="associate-copy">
+              <span class="mono">BUSINESS ASSOCIATE</span>
+              <h3>ZENVIX</h3>
+              <p>Personalized gifts, 3D-printed &amp; laser-engraved creations, resin frames, and robotic arm art.</p>
+            </div>
+            <a class="btn btn-glass btn-sm" href="#zenvix">Explore ZENVIX</a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Project Enquiry Form (EmailJS Powered) -->
+        <div class="contact-form-panel card-3d reveal-3d">
+          <div class="form-panel-head">
+            <h3>Start Your Project</h3>
+            <p>Instant enquiry delivery directly to the APEXORA.TECH team with automatic email confirmation.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <label>
+                <span>Customer Name</span>
+                <input name="name" autocomplete="name" placeholder="Your full name" required>
+                <small class="err"></small>
+              </label>
+              <label>
+                <span>Phone Number</span>
+                <input name="phone" type="tel" autocomplete="tel" placeholder="+91 90000 00000" required>
+                <small class="err"></small>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                <span>Email Address</span>
+                <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <small class="err"></small>
+              </label>
+              <label>
+                <span>Service Required</span>
+                <select name="service" id="contactServiceSelect" required>
+                  <option value="">Select a service</option>
+                  <option value="Web Development">Web Development (from ₹2,999)</option>
+                  <option value="Mobile App Development">Mobile App Development (from ₹14,999)</option>
+                  <option value="APK Packaging & Deployment">APK Packaging &amp; Deployment (from ₹4,999)</option>
+                  <option value="Game Development">Game Development (from ₹9,999)</option>
+                  <option value="Complete Dev Solutions">Complete Dev Solutions (Custom Bundle)</option>
+                  <option value="Software Projects">Software Projects (CRM / ERP / SaaS)</option>
+                  <option value="Canva Designs">Canva Designs (from ₹149)</option>
+                </select>
+                <small class="err"></small>
+              </label>
+            </div>
+
+            <label>
+              <span>Project Description</span>
+              <textarea name="desc" id="contactDesc" rows="4" placeholder="Share your goals, features, platform, or timeline..." required></textarea>
+              <small class="err"></small>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="contactSubmitBtn">
+                <span>Send Project Brief</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+              <div id="contactStatus" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><div class="fg"><div><a class="brand" href="#home"><img id="fl" alt="" width="48" height="48"><span>APEXORA.TECH</span></a><p>YOUR VISION. OUR INNOVATION.</p></div><div><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#service">Service</a><a href="#highlights">Highlights</a><a href="#contact">Contact</a></div><div id="fc"><h4>Contact</h4></div></div><div class="fb">© <span id="yr"></span> APEXORA.TECH. All rights reserved.</div></div></footer>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#services">
+        <div class="brand-emblem">
+          <img src="assets/logo.jpg" alt="APEXORA.TECH logo" width="40" height="40">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">APEXORA<span class="accent">.TECH</span></span>
+        </div>
+      </a>
+      <p>YOUR VISION. OUR INNOVATION. Crafting Web Platforms, Mobile Apps, APK Builds, and 3D Games from Chennai, India.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <a href="#services">Video Services</a>
+      <a href="#pricing">Price Details</a>
+      <a href="#team">Employee Details</a>
+      <a href="#contact">Contact Page</a>
+      <a href="#zenvix">ZENVIX Associate</a>
+    </div>
+
+    <div class="footer-col" id="footerContact">
+      <h4>Connect</h4>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="yearSpan"></span> APEXORA.TECH. All rights reserved.</span>
+    <span class="mono">WEB · MOBILE · APK · GAME DEV</span>
+  </div>
+</footer>
+
+<!-- Service / Employee Details Modal -->
+<dialog id="detailDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h3 id="dlgTitle"></h3>
+    <button class="icon-btn" id="dlgClose" type="button" aria-label="Close modal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<!-- ZENVIX Partner Overlay -->
 <div id="zx" tabindex="-1" hidden></div>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h3 id="dt"></h3><button class="ib" id="dx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="db" id="dbd"></div></dialog>
+
+<!-- Toast Feedback -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

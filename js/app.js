@@ -1,372 +1,1117 @@
-const A={
- "logo": "assets/logo.jpg",
- "off": [
-  "assets/team/team-01.jpg",
-  "assets/team/team-02.jpg",
-  "assets/team/team-03.jpg",
-  "assets/team/team-04.jpg",
-  "assets/team/team-05.jpg",
-  "assets/team/team-06.jpg",
-  "assets/team/team-07.jpg",
-  "assets/team/team-08.jpg",
-  "assets/team/team-09.jpg"
- ],
- "canva": [
-  "assets/canva/canva-01.jpg",
-  "assets/canva/canva-02.jpg",
-  "assets/canva/canva-03.jpg",
-  "assets/canva/canva-04.jpg",
-  "assets/canva/canva-05.jpg",
-  "assets/canva/canva-06.jpg",
-  "assets/canva/canva-07.jpg",
-  "assets/canva/canva-08.jpg",
-  "assets/canva/canva-09.jpg",
-  "assets/canva/canva-10.jpg",
-  "assets/canva/canva-11.jpg",
-  "assets/canva/canva-12.jpg",
-  "assets/canva/canva-13.jpg",
-  "assets/canva/canva-14.jpg",
-  "assets/canva/canva-15.jpg",
-  "assets/canva/canva-16.jpg",
-  "assets/canva/canva-17.jpg",
-  "assets/canva/canva-18.jpg",
-  "assets/canva/canva-19.jpg",
-  "assets/canva/canva-20.jpg",
-  "assets/canva/canva-21.jpg",
-  "assets/canva/canva-22.jpg",
-  "assets/canva/canva-23.jpg",
-  "assets/canva/canva-24.jpg",
-  "assets/canva/canva-25.jpg",
-  "assets/canva/canva-26.jpg",
-  "assets/canva/canva-27.jpg",
-  "assets/canva/canva-28.jpg",
-  "assets/canva/canva-29.jpg",
-  "assets/canva/canva-30.jpg",
-  "assets/canva/canva-31.jpg",
-  "assets/canva/canva-32.jpg",
-  "assets/canva/canva-33.jpg",
-  "assets/canva/canva-34.jpg",
-  "assets/canva/canva-35.jpg",
-  "assets/canva/canva-36.jpg",
-  "assets/canva/canva-37.jpg",
-  "assets/canva/canva-38.jpg",
-  "assets/canva/canva-39.jpg",
-  "assets/canva/canva-40.jpg",
-  "assets/canva/canva-41.jpg",
-  "assets/canva/canva-42.jpg",
-  "assets/canva/canva-43.jpg",
-  "assets/canva/canva-44.jpg",
-  "assets/canva/canva-45.jpg",
-  "assets/canva/canva-46.jpg",
-  "assets/canva/canva-47.jpg",
-  "assets/canva/canva-48.jpg",
-  "assets/canva/canva-49.jpg",
-  "assets/canva/canva-50.jpg",
-  "assets/canva/canva-51.jpg",
-  "assets/canva/canva-52.jpg",
-  "assets/canva/canva-53.jpg",
-  "assets/canva/canva-54.jpg",
-  "assets/canva/canva-55.jpg",
-  "assets/canva/canva-56.jpg",
-  "assets/canva/canva-57.jpg",
-  "assets/canva/canva-58.jpg",
-  "assets/canva/canva-59.jpg",
-  "assets/canva/canva-60.jpg"
- ],
- "videoL": "assets/intro-landscape.mp4",
- "videoP": "assets/intro-portrait.mp4"
-};
-/* ===== EDITABLE COMPANY DATA ===== */
-const CONFIG={email:'apexora.technology@gmail.com',phones:['90031 67331','63744 89818'],instagram:'apexora.tech2k',location:'Chennai, Tamil Nadu',mapUrl:'https://www.google.com/maps/search/?api=1&query=Chennai%2C+Tamil+Nadu'};
-/* ===== EMAILJS (Start Your Project form) - https://www.emailjs.com =====
-   Get your Public Key from the EmailJS dashboard > Account page. The PUBLIC key is safe
-   to expose in front-end code; never put a private key here. Paste it into publicKey below. */
-const EMAILJS={service:'service_pc38z03',companyTpl:'template_3hec9nf',customerTpl:'template_entmrn5',publicKey:'WMzTDRdrfQgewyvmD'};
-if(typeof emailjs!=='undefined'&&EMAILJS.publicKey)emailjs.init({publicKey:EMAILJS.publicKey});
-const OFFICIALS=[ /* order = display order. g:'m' = first row, g:'f' = second row */
-{g:'m',name:'R.Rajesh Kumar',role:'Founder & CEO',degree:'Artificial Intelligence and Data Science',instagram:'apex.rougee',email:'r.rajeshkumar.1320@gmail.com',bio:'Founder & CEO'},
-{g:'m',name:'M.Wilson Christhu Doss',role:'Co-Founder',degree:'Artificial Intelligence and Data Science',instagram:'wilsonwill6915',email:'willsziontech@gmail.com',bio:'Co-Founder'},
-{g:'m',name:'J.Santhosh Kumar',role:'Managing Director',degree:'Artificial Intelligence and Data Science',instagram:'_santh0sh_x',email:'mrhappy4199@gmail.com',bio:'Managing Director'},
-{g:'m',name:'N.Gowri Shankar',role:'Marketing Manager',degree:'Artificial Intelligence and Data Science',instagram:'_shxnkxr.__',email:'shankargowri461@gmail.com',bio:'Marketing Manager'},
-{g:'m',name:'S.Sanjay',role:'Lead Software Developer',degree:'',instagram:'',email:'',bio:'Lead Software Developer'},
-{g:'f',name:'N.Mahalakshmi',role:'Technical Manager',degree:'',instagram:'',email:'',bio:'Technical Manager'},
-{g:'f',name:'R.Dharshini',role:'Project Manager',degree:'',instagram:'',email:'',bio:'Project Manager'},
-{g:'f',name:'M.Beulah',role:'Human Resources',degree:'',instagram:'',email:'',bio:'Human Resources'},
-{g:'f',name:'A.Deepika',role:'Robotics Engineer',degree:'',instagram:'',email:'',bio:'Robotics Engineer'}];
-const REVIEWS=[]; /* {name,email,stars,text} – add genuine customer reviews only */
-const STATS={sw:40,cv:60}; /* default = number of services listed in the price lists; edit to your real project counts */
-/* ===== SERVICE DATA (from your PDF price lists) ===== */
-const SW=[
-['1-Page Landing Page',2999,'A focused single-page website that introduces a product, service, campaign or small business and guides visitors to one clear action.','Hero section with headline, introduction and call-to-action;About / overview and services or key benefits;Contact section with phone, email, WhatsApp or enquiry link;Responsive layout for mobile, tablet and desktop;Basic page title, description and social-sharing metadata','Visitor browser|Single-page UI|Static hosting / CDN','A lightweight presentation site. A contact button can open WhatsApp, email or a third-party form. A database is not normally required.','Custom customer accounts, admin dashboard, database-backed lead management, payment gateway or complex animations'],
-['Personal Portfolio',3999,'A personal professional profile that presents background, skills, work samples and contact details.','About / profile introduction;Skills and tools section;Projects or selected work gallery with descriptions;Contact links and optional downloadable CV / resume;Responsive design and basic SEO metadata','Visitor browser|Portfolio pages + assets|Static hosting / CDN','A mostly static front end. Project cards and profile details live in page content or a small content file. A database is optional only for a login-protected admin panel.','Job portal, user login, complex CMS, custom analytics dashboard or ongoing content writing'],
-['Student Portfolio',2999,'A student-focused portfolio combining a short resume, academic profile, skills and project evidence.','Student introduction and education details;Skills, certifications and achievements;Academic / personal projects with images and explanations;Resume download link;Contact and social profile links','Student / recruiter|Portfolio UI|Static hosting / CDN','A simple static site with sections for education, skills, projects and resume. The PDF resume and project images are served from the site’s asset storage. No database is required for the basic version.','Student login portal, course management, placement system or dynamic application tracking'],
-['Business Website',6999,'A multi-page company website that explains the business, builds trust and generates enquiries.','About 4–6 pages, such as Home, About, Services, Gallery and Contact;Company profile, service descriptions and calls to action;Contact form or direct contact links;Responsive page layouts and navigation;Basic on-page SEO setup','Visitor browser|Multi-page website / CMS|Hosting + optional form service','Reusable page layouts and navigation. Content can live in the site or in a CMS. Contact forms send validated submissions to an email service or, if requested, a backend that stores enquiries.','Large custom portals, CRM integration, customer login, online payments or extensive copywriting'],
-['Restaurant Website',5999,'A restaurant information website where customers view the menu, photos, location and contact details.','Menu categories, item names, descriptions and prices supplied by the client;Food / restaurant photo gallery;Location section with map link or embed;Opening hours and contact information;Optional enquiry or table-request form','Customer browser|Menu + gallery UI|Map / contact integrations','The menu and gallery are shown through a responsive front end. In a basic build the menu is maintained as website content; a CMS or admin panel can be added so staff can update items themselves.','Live table inventory, online food ordering, delivery tracking, POS integration or payment processing'],
-['Event Website',5999,'An event website that communicates details and the schedule and lets visitors register interest.','Event overview, date, venue and key information;Schedule / agenda and speaker or activity sections;Registration form;Confirmation message or email integration, if configured;Responsive layout and event contact details','Attendee browser|Event pages + registration form|Backend / form handler|Registration store','The front end shows event details and schedule. Registration data is sent to a form handler or backend, validated and stored in a database or approved form platform. An organiser view or export can be added if in scope.','Ticket scanning, seat allocation, complex attendee accounts, automated SMS or paid ticketing fees'],
-['College / Institution Website',10999,'An institutional website that presents the college, departments, notices and contact information.','Home and institution overview;Department / course information pages;Notices, announcements or news section;Contact page and enquiry details;Responsive design and basic SEO structure','Student / parent browser|Institution site + CMS|Hosting + content database','A multi-section site with reusable templates. A CMS or admin panel lets authorised staff publish notices and update pages. User roles should restrict publishing access.','Full student information system, admissions workflow, fee payment, attendance, exam results or learning management system'],
-['Booking Website',12999,'A service booking website where visitors review services and submit booking requests.','Service listing and service detail sections;Booking form with customer and requested-slot details;Form validation and booking confirmation state;Admin view for reviewing booking requests, if included;Database-backed booking records','Customer browser|Booking UI + form API|Backend|Database|Admin view','The visitor selects a service and submits a request. The backend validates it and saves it in a database. Real-time availability, calendar sync and automated reminders need additional integration and scope.','Guaranteed live slot locking, payment collection, staff allocation, calendar sync, SMS or WhatsApp automation'],
-['E-Commerce Website',15999,'An online store with product browsing, a shopping cart and a checkout flow.','Product catalogue with images, descriptions and prices;Product detail pages and category browsing;Cart and checkout user journey;Basic order capture and admin order view;Responsive storefront','Shopper browser|Storefront + cart|Commerce backend|Product / order database','Product data is stored in a database or commerce platform. The front end reads products and keeps the cart; at checkout the backend validates and records the order. Payment gateway integration must be explicitly included, and providers may charge transaction fees.','Large-scale inventory / warehouse sync, shipping aggregator, advanced discounts, multi-vendor marketplace or accounting integration'],
-['Advanced E-Commerce',29999,'A feature-rich online store with payment processing, order workflows and an administration dashboard.','Product and category management;Cart, checkout and payment gateway integration;Order records and order-status workflow;Admin dashboard for products and orders;Database-backed customer / order information','Shopper + admin|Storefront + dashboard|Backend APIs|Database|Payment gateway','The storefront and admin dashboard talk to backend APIs, which handle authentication, product and order rules, payment callbacks and order updates. Payment details are handled by the payment provider; the site does not store raw card data.','ERP integration, multi-warehouse stock, subscriptions, loyalty engine, multi-vendor features or enterprise-grade analytics'],
-['Web App / SaaS',24999,'A browser-based software product with user login, a dashboard, persistent data and API-driven features.','Login and user session flow;Dashboard and application screens;Backend business logic and API endpoints;Database design for application data;Role-based access and basic admin controls, based on requirements','User browser|Web app frontend|Backend API + auth|Database + integrations','The frontend sends requests to backend APIs. The backend authenticates users, checks permissions, applies business rules and reads or writes the database. External APIs can connect email, reports or other systems.','Unlimited features, high-availability infrastructure, complex multi-tenant billing, mobile apps, AI features or third-party integrations'],
-['Website to App',4999,'An Android app package that presents an existing responsive website inside a mobile WebView container.','Android application wrapper around the supplied website;App name, launcher icon and splash screen;Responsive WebView configuration;Build and delivery of the APK file;Basic device testing on agreed Android versions','Android user|Native app shell|WebView loads website URL|Existing website hosting','A small native shell opens the website URL in a WebView. Page content and business logic keep running on the website’s hosting and backend, so site updates show in the app when online.','Native offline features, push notifications, app-store publishing fees, iOS app, advanced device integrations or rebuilding the site as a fully native app']];
-const CV=[['Social Media Designs',199,'Engaging posts & stories for all platforms'],['Poster & Flyer Designs',299,'Promote your event, business or offer'],['Logo & Branding',499,'Build a strong brand identity'],['Presentation Designs',499,'Impressive slides for any purpose'],['Business Card Designs',199,'Make a lasting first impression'],['Menu Designs',399,'Stylish menus for restaurants & cafes'],['Brochure Designs',499,'Informative & attractive brochures'],['Banner Designs',299,'Eye-catching banners for any use'],['YouTube Designs',199,'Thumbnails & channel art'],['Resume & CV Designs',299,'Professional resumes that get noticed'],['Invitation Designs',199,'Elegant invitations for every occasion'],['Certificate Designs',199,'Recognize achievements with style'],['ID Card Designs',199,'Professional ID cards for teams & events'],['Magazine Designs',999,'Stunning magazine layouts'],['E-book Designs',999,'Beautiful e-books for your content'],['Calendar Designs',399,'Stylish calendars for home & office'],['Infographic Designs',399,'Visualize information with impact'],['Packaging Designs',499,'Creative packaging for your products'],['Product Catalogue Designs',799,'Showcase your products professionally'],['Photo Editing & Collages',199,'Enhance & combine your memories'],['T-shirt Designs',299,'Trendy designs for apparel'],['Mug Designs',199,'Personalized mug designs'],['Sticker Designs',199,'Fun & creative stickers'],['Book Cover Designs',399,'Attractive covers for your books'],['Newsletter Designs',399,'Keep your audience informed'],['WhatsApp Marketing Designs',199,'Promote on WhatsApp with style'],['Educational Designs',299,'Create engaging learning content'],['Event Designs',499,'Designs for events, parties & more'],['Digital Advertisement Designs',299,'High-converting ad designs'],['Portfolio Designs',799,'Showcase your work professionally']];
-/* ===== NEW SERVICES (continued numbering: Software 13-20, Canva 31-60) ===== */
-const XI={1:['assets/canva/extra-01.jpg'],2:['assets/canva/extra-02.jpg'],3:['assets/canva/extra-03.jpg'],4:['assets/canva/extra-04.jpg'],5:['assets/canva/extra-05.jpg'],6:['assets/canva/extra-06.jpg'],7:['assets/canva/extra-07.jpg'],8:['assets/canva/extra-08.jpg'],9:['assets/canva/extra-09.jpg'],10:['assets/canva/extra-10.jpg'],53:['assets/canva/extra-53.jpg'],54:['assets/canva/extra-54.jpg'],55:['assets/canva/extra-55.jpg'],56:['assets/canva/extra-56.jpg'],57:['assets/canva/extra-57.jpg'],58:['assets/canva/extra-58.jpg'],59:['assets/canva/extra-59.jpg'],60:['assets/canva/extra-60.jpg']};
-const SW2=[
-{no:13,ic:1,n:"Custom CRM Software Development",p:7999,d:"A customer management platform that organizes leads, sales, follow-ups and customer communication in one place.",cb:["Customer and lead management", "Sales pipeline and follow-up tracking", "Contact history, tasks and reports"],ov:"A Customer Relationship Management (CRM) system helps businesses manage customers, leads, sales activities, follow-ups and communication history from one centralized platform.",req:["Business name, logo and brand colours", "Customer and lead data fields required", "Sales process and follow-up stages", "User roles and access permissions", "Domain and hosting preference"],w:["Admin dashboard and user login", "Customer and lead management", "Sales pipeline and follow-up tracking", "Task assignment and activity history", "Reports and basic analytics", "Responsive layout for desktop, tablet and mobile"],f:["Staff Browser::Secure login and role-based access", "CRM Dashboard::Customers, leads, tasks and reports", "Backend API::Business rules, validation and permissions", "Database::Customer, lead, sales and activity records"],a:"The application connects a responsive dashboard to secure backend APIs and a database. Each user sees only the modules and records allowed by their role.",roles:"Super Admin, Manager, Sales Executive and Employee",flow:["Share business requirements and sales process", "Agree project scope, modules and price", "Design dashboard and customer workflow", "Build frontend, backend and database", "Test roles, records and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express for backend APIs; MySQL or PostgreSQL for structured records; secure authentication and role-based access.",bx:"Advanced automation, WhatsApp/SMS integrations, email campaigns, custom mobile apps, payment integrations and large-scale data migration. Confirm these before work starts.",time:"Confirmed after the number of modules, user roles and integrations are agreed.",sum:"Customer registration → Lead creation → Follow-up → Sales conversion → Activity tracking → Reports"},
-{no:14,ic:9,n:"Inventory Management System",p:5999,d:"A stock-control system for tracking products, purchases, sales, suppliers and available quantities.",cb:["Product and category management", "Stock-in, stock-out and purchase records", "Low-stock alerts and inventory reports"],ov:"An Inventory Management System helps a business monitor products, stock quantities, purchases, sales, suppliers and stock movement across one or more storage locations.",req:["Product list, categories and units", "Opening stock and current stock details", "Supplier and purchase information", "Sales and stock adjustment process", "Warehouse details, if applicable"],w:["Inventory dashboard", "Product and category management", "Stock-in and stock-out records", "Purchase and supplier management", "Sales and stock adjustment records", "Low-stock alerts and inventory reports"],f:["Admin / Staff Browser::Secure login and role permissions", "Inventory Dashboard::Products, purchases, sales and alerts", "Backend API::Stock calculations and transaction rules", "Database::Products, suppliers and stock movements"],a:"Every purchase, sale or approved adjustment creates a stock movement. The dashboard reads the updated stock balance and highlights items that need attention.",roles:"Admin, Store Manager, Stock Manager and Sales Staff",flow:["Collect product, supplier and stock details", "Agree modules and operating rules", "Design product and stock screens", "Build inventory and transaction modules", "Test stock-in, stock-out and alerts", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express APIs; MySQL or PostgreSQL; optional barcode scanner support and cloud file storage.",bx:"Barcode hardware, multiple warehouses, batch/serial number tracking, accounting integrations, purchase approval workflows and mobile apps. Confirm these before work starts.",time:"Confirmed after product volume, warehouse count and stock workflows are agreed.",sum:"Product setup → Supplier purchase → Stock-in → Product sale → Stock-out → Stock report"},
-{no:15,ic:2,n:"School Management System",p:6999,d:"A school administration platform for managing students, teachers, classes, attendance, exams and fees.",cb:["Student, teacher, class and section records", "Attendance, timetable and examination modules", "Fee tracking, parent portal and reports"],ov:"A School Management System brings student records, classes, teachers, attendance, timetables, examinations, fees and parent communication into one administrative platform.",req:["School profile, logo and academic year", "Class, section and subject structure", "Student and staff information fields", "Attendance, exam and fee rules", "Required parent and student access"],w:["School admin dashboard", "Student, teacher, class and section records", "Attendance and timetable modules", "Examination and result records", "Fee management and payment status", "Parent/student portal and basic reports"],f:["School User Portals::Admin, teacher, student and parent access", "School Web Interface::Students, classes, attendance and fees", "Backend API::Academic rules and permissions", "Database::Student, staff, attendance and exam records"],a:"The school portal separates access for administrators, teachers, students and parents. Academic records are stored centrally and displayed according to permissions.",roles:"School Admin, Principal, Teacher, Student, Parent and Accountant",flow:["Collect school structure and requirements", "Agree modules, roles and scope", "Design admin and user portals", "Build academic and administration modules", "Test attendance, fees and results", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF generation for reports and optional email/SMS notifications.",bx:"Online fee payment, transport tracking, biometric attendance, library barcode system, SMS gateway, mobile apps and multi-branch support. Confirm these before work starts.",time:"Confirmed after class structure, user roles and required modules are agreed.",sum:"Admission → Class allocation → Attendance → Examination → Result generation → Fee records → Reports"},
-{no:16,ic:6,n:"College Management System",p:8999,d:"A college administration platform for admissions, departments, courses, faculty, semesters and academic records.",cb:["Admission, department and course management", "Faculty, student and semester records", "Attendance, exams, fees and results"],ov:"A College Management System supports college administration by organizing admissions, departments, courses, faculty, students, semesters, attendance, examinations, fees and academic records.",req:["College profile and academic structure", "Departments, courses and semester details", "Student and faculty data fields", "Examination, grading and fee rules", "Required roles and access permissions"],w:["College administration dashboard", "Admission and student management", "Department, course and faculty records", "Semester and attendance management", "Examination, marks and result records", "Fee, library and basic placement records"],f:["College User Portals::Admin, faculty and student access", "College Dashboard::Admissions, departments and academics", "Backend API::Course, semester and permission logic", "Database::Admissions, students, faculty and results"],a:"The system organizes academic data by department, course and semester. Role-based portals provide access to the records and tasks relevant to each user.",roles:"Super Admin, Principal, HOD, Faculty, Student, Accountant and Librarian",flow:["Collect college and academic requirements", "Agree departments, modules and scope", "Design admin, faculty and student portals", "Build admission and academic modules", "Test semester, attendance and result flows", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF reports and optional notification integrations.",bx:"University ERP integrations, accreditation reporting, online payments, hostel/transport management, biometric attendance, mobile apps and multi-campus support. Confirm these before work starts.",time:"Confirmed after department count, academic rules and integrations are agreed.",sum:"Admission → Department allocation → Course registration → Attendance → Examination → Results → Certificates"},
-{no:17,ic:7,n:"Online Examination System",p:4999,d:"An online test platform for creating question sets, scheduling exams, evaluating submissions and publishing results.",cb:["Question bank and exam scheduling", "Timed student examination portal", "Automatic marking and result reports"],ov:"An Online Examination System lets an institution create question sets, schedule tests, allow students to take exams online, evaluate submissions and publish results.",req:["Subjects, classes and student details", "Question formats and marking rules", "Exam duration and scheduling needs", "Result and grading format", "Exam access and supervision requirements"],w:["Admin and examiner dashboard", "Question bank and subject management", "Exam creation and scheduling", "Student examination portal with timer", "Automatic marking for supported question types", "Manual evaluation and result reports"],f:["Admin / Examiner / Student Login::Role-based access", "Exam Portal::Question bank, test screen and timer", "Backend API::Exam rules, submissions and evaluation", "Database::Questions, exams, answers and results"],a:"The exam portal loads scheduled tests for eligible students. Submitted answers are stored centrally; objective questions can be auto-marked and descriptive answers can be reviewed manually.",roles:"Admin, Examiner, Teacher and Student",flow:["Collect subjects, question types and rules", "Agree exam features and scope", "Design examiner and student screens", "Build question bank and exam engine", "Test timer, submission and marking", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; secure login, timed sessions and PDF result generation.",bx:"Remote proctoring, webcam monitoring, advanced anti-cheating tools, randomized question pools, large concurrent exam capacity, mobile apps and third-party LMS integration. Confirm these before work starts.",time:"Confirmed after exam formats, student volume and supervision requirements are agreed.",sum:"Question creation → Exam scheduling → Student login → Exam attempt → Answer submission → Evaluation → Result publication"},
-{no:18,ic:3,n:"Employee Management System",p:5999,d:"An HR platform for maintaining employee profiles, departments, attendance, leave, shifts and payroll records.",cb:["Employee profiles and department records", "Attendance, shifts and leave approvals", "Payroll records and employee reports"],ov:"An Employee Management System helps an organization maintain employee profiles, departments, attendance, shifts, leave requests, payroll records and performance information.",req:["Company and department structure", "Employee details and documents", "Attendance and shift rules", "Leave policy and approval levels", "Salary components and payroll needs"],w:["HR dashboard and employee login", "Employee profiles and department records", "Attendance and shift management", "Leave application and approval workflow", "Payroll record management", "Employee documents and reports"],f:["HR / Manager / Employee Login::Role-based access", "HR Dashboard::Employees, attendance and leave", "Backend API::Approval and payroll calculations", "Database::Employee, attendance, leave and payroll records"],a:"HR and managers maintain employee records and review requests. Employees can access permitted personal information and submit leave or attendance-related requests.",roles:"Super Admin, HR Manager, Department Manager, Employee and Accountant",flow:["Collect employee and HR requirements", "Agree policies, roles and scope", "Design HR and employee portals", "Build employee, attendance and leave modules", "Test approvals and payroll records", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; secure document storage and optional payroll export.",bx:"Automated statutory payroll calculations, biometric devices, bank transfer integration, tax compliance configuration, recruitment, performance appraisal and mobile apps. Confirm these before work starts.",time:"Confirmed after employee count, attendance rules and payroll scope are agreed.",sum:"Employee registration → Department allocation → Attendance → Leave approval → Payroll records → Reports"},
-{no:19,ic:5,n:"Appointment Management System",p:3999,d:"A booking platform where customers choose services and time slots while staff manage schedules and appointment changes.",cb:["Service, staff and availability management", "Calendar-based booking and confirmation", "Cancellation, rescheduling and reports"],ov:"An Appointment Management System allows customers to view services and available time slots, book appointments and receive confirmation while staff manage schedules and changes.",req:["Business profile and contact details", "Services and appointment durations", "Staff members and working hours", "Booking, cancellation and rescheduling rules", "Notification preferences"],w:["Appointment admin dashboard", "Customer and service management", "Staff schedule and availability", "Calendar and time-slot booking", "Booking confirmation and status tracking", "Cancellation, rescheduling and reports"],f:["Customer / Staff Browser::Booking and management access", "Booking Interface::Services, calendar and time slots", "Backend API::Availability and booking validation", "Database::Customers, services and appointments"],a:"The booking interface displays available slots based on staff schedules. The backend validates each booking to reduce scheduling conflicts and stores appointment status.",roles:"Admin, Service Provider, Receptionist and Customer",flow:["Collect services, staff and schedule details", "Agree booking rules and scope", "Design customer booking and admin screens", "Build calendar and booking modules", "Test availability and booking changes", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; calendar components and optional email/SMS/WhatsApp notifications.",bx:"Online payments, recurring appointments, multi-branch scheduling, automated WhatsApp/SMS, Google Calendar sync and mobile apps. Confirm these before work starts.",time:"Confirmed after service count, staff schedules and notification needs are agreed.",sum:"Customer registration → Service selection → Date selection → Time-slot selection → Booking confirmation → Appointment completion"},
-{no:20,ic:8,n:"Billing & Invoice Software",p:3999,d:"A billing tool for preparing invoices, configuring tax calculations, recording payments and tracking sales transactions.",cb:["Customer, product and invoice management", "Tax, discount and payment records", "PDF receipts and sales reports"],ov:"Billing and Invoice Software helps a business prepare bills, calculate configured taxes, record payments, track pending balances and maintain customer and sales transaction history.",req:["Business details and logo", "Products, services and price list", "Tax settings and invoice numbering", "Customer details and payment methods", "Invoice layout and report requirements"],w:["Billing dashboard", "Customer and product management", "Invoice and receipt generation", "Configured tax and discount calculations", "Paid, pending and transaction records", "Sales and basic financial reports"],f:["Admin / Cashier Browser::Secure user access", "Billing Interface::Customers, items and invoices", "Backend API::Totals, tax and payment logic", "Database::Products, invoices and transactions"],a:"The billing screen calculates line totals and configured taxes. The backend validates and saves invoices and payment records, while reports summarize sales and outstanding amounts.",roles:"Admin, Accountant, Cashier and Manager",flow:["Collect business, item and tax details", "Agree invoice format and scope", "Design billing and reporting screens", "Build customer, product and invoice modules", "Test calculations, PDF and payment status", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF invoice generation and optional payment gateway integration.",bx:"GST/e-invoice or e-way bill integrations, accounting software sync, payment gateway, inventory integration, multiple branches, recurring invoices and advanced financial reports. Confirm applicable compliance requirements before work starts.",time:"Confirmed after invoice format, tax configuration and integration requirements are agreed.",sum:"Customer selection → Product selection → Quantity entry → Tax calculation → Invoice generation → Payment recording → Receipt and reports"}];
-const CV2=[
-{no:31,n:"Digital Visiting Card",p:199,d:"A shareable digital business card that presents your contact details and brand information in a clean, professional layout.",cb:["Name, designation and business details", "Phone, email, address and social links", "QR code or clickable contact links (if requested)"],ov:"A shareable digital business card that presents your contact details and brand information in a clean, professional layout.",req:["Full name and job title", "Company or personal logo", "Phone, email, address and social media links", "Brand colours and preferred style"],w:["One digital visiting card layout", "Clickable contact and social links when supported by the chosen format", "High-resolution PNG or JPG export", "PDF export if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Multiple design concepts, editable source/template access, QR setup, copywriting and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:32,n:"Professional Resume Design",p:299,d:"A polished resume layout that organizes a candidate’s education, experience, skills and achievements for easy reading.",cb:["Professional profile and contact section", "Education, experience and skills sections", "Clean, readable and consistent formatting"],ov:"A polished resume layout that organizes a candidate’s education, experience, skills and achievements for easy reading.",req:["Existing resume details or complete information", "Education and work history", "Skills, achievements and certifications", "Target role or preferred design style"],w:["One professionally formatted resume design", "Consistent headings, spacing and typography", "PDF export for sharing or applications", "PNG preview on request"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Resume writing, content rewriting, multiple role-specific versions and cover-letter design are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:33,n:"Biodata Design",p:199,d:"A neatly arranged personal biodata design for sharing essential personal, educational and family information.",cb:["Personal and contact details", "Education and occupation information", "Optional family details and photograph"],ov:"A neatly arranged personal biodata design for sharing essential personal, educational and family information.",req:["Name and personal details", "Education and occupation", "Family information to be included", "Photo and preferred colours"],w:["One customized biodata layout", "Organized information sections", "High-resolution PDF or image export", "Print-friendly page setup if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Content verification, translation, multiple versions and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:34,n:"Wedding Invitation Card",p:299,d:"A personalized wedding invitation design that shares the couple’s names, event details and celebration information.",cb:["Couple names and invitation message", "Wedding date, time and venue", "Theme, colours and decorative elements"],ov:"A personalized wedding invitation design that shares the couple’s names, event details and celebration information.",req:["Names of the couple and families", "Date, time and venue details", "Invitation wording and language", "Theme, colours and reference images"],w:["One wedding invitation design", "Event details arranged clearly", "Digital PDF or image export", "Print-ready layout when specifications are supplied"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Additional event inserts, map design, animation, multiple language versions and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:35,n:"Birthday Invitation Card",p:199,d:"A cheerful birthday invitation design with the celebrant’s name, party details and a matching visual theme.",cb:["Birthday name and age (optional)", "Date, time and venue", "Theme, colours and RSVP details"],ov:"A cheerful birthday invitation design with the celebrant’s name, party details and a matching visual theme.",req:["Celebrant’s name and age if required", "Date, time and venue", "Theme or favourite colour palette", "RSVP contact and invitation wording"],w:["One birthday invitation design", "Matching decorative theme", "Digital image or PDF export", "Print-ready layout if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Animated invitations, multiple size versions, photo collages and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:36,n:"Engagement Invitation Card",p:199,d:"A stylish engagement invitation design that presents the couple’s names and ceremony details.",cb:["Couple names and invitation wording", "Engagement date, time and venue", "Matching theme and decorative details"],ov:"A stylish engagement invitation design that presents the couple’s names and ceremony details.",req:["Names and family names", "Date, time and venue", "Preferred theme and colours", "Language and invitation text"],w:["One engagement invitation design", "Clear event information layout", "Digital PDF or image export", "Print-ready version if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Save-the-date cards, extra inserts, animation and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:37,n:"Housewarming Invitation",p:199,d:"A welcoming invitation design for a new-home celebration, with event timing, address and optional map or directions.",cb:["Family name and housewarming message", "Date, time and full address", "Optional map, directions or QR link"],ov:"A welcoming invitation design for a new-home celebration, with event timing, address and optional map or directions.",req:["Host or family name", "Date and time", "Full venue address", "Theme, language and optional map link"],w:["One housewarming invitation design", "Event details and address layout", "Digital image or PDF export", "Print-ready layout if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Custom map illustration, multiple language versions, animated invitation and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:38,n:"Business Letterhead Design",p:199,d:"A branded letterhead template for business correspondence, featuring consistent company identity and contact details.",cb:["Company logo and business name", "Address and contact information", "Header, footer and document styling"],ov:"A branded letterhead template for business correspondence, featuring consistent company identity and contact details.",req:["Logo and company name", "Registered/business address", "Phone, email, website and other details", "Brand colours and paper size"],w:["One business letterhead design", "Editable layout where available in the agreed format", "PDF export and print-ready page setup", "PNG preview if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Full stationery set, multiple paper sizes, editable source handover and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:39,n:"Company ID Card Design",p:199,d:"A company identity card layout for staff, with company branding, employee details and an optional photo or QR code.",cb:["Company logo and brand colours", "Employee name, role and ID number", "Photo, contact or QR section if required"],ov:"A company identity card layout for staff, with company branding, employee details and an optional photo or QR code.",req:["Company logo and details", "Card size or sample dimensions", "Employee fields to display", "Photo and optional QR/barcode content"],w:["One company ID card template", "Front layout; back layout if included in agreed scope", "Print-ready PDF or high-resolution image", "Employee data placement for supplied details"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Bulk personalization, QR/barcode generation, lanyard design and physical printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:40,n:"Student ID Card Design",p:149,d:"A student identity card design containing school or college branding and essential student information.",cb:["Institution logo and name", "Student name, class/course and ID", "Photo and academic year"],ov:"A student identity card design containing school or college branding and essential student information.",req:["School/college logo and details", "Student fields and card dimensions", "Student photo and academic year", "Colour preferences or existing ID reference"],w:["One student ID card template", "Student information and photo placement", "Print-ready PDF or image export", "Front/back layout if included in agreed scope"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Bulk student data entry, QR/barcode setup, lanyard artwork and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:41,n:"Employee ID Card Design",p:199,d:"An employee ID card layout that identifies staff members with company branding and required employee information.",cb:["Company branding and logo", "Employee name, designation and ID", "Photo and optional emergency/contact details"],ov:"An employee ID card layout that identifies staff members with company branding and required employee information.",req:["Company details and logo", "Employee name, designation and ID fields", "Photo and card dimensions", "Optional QR/barcode details"],w:["One employee ID card template", "Employee detail and photo placement", "Print-ready PDF or image export", "Front/back layout if included in agreed scope"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Bulk personalization, database integration, QR/barcode generation and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:42,n:"Thank You Card Design",p:149,d:"A branded thank-you card for customer orders, gifts, events or personal messages.",cb:["Thank-you message and brand identity", "Logo, colours and optional social links", "Digital or print-friendly layout"],ov:"A branded thank-you card for customer orders, gifts, events or personal messages.",req:["Thank-you wording", "Logo or sender name", "Brand colours and preferred style", "Card size and intended use"],w:["One thank-you card design", "Message and branding layout", "High-resolution image or PDF export", "Print-ready setup if specifications are supplied"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Copywriting, multiple variants, packaging design and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:43,n:"Appreciation Certificate Design",p:149,d:"A formal certificate design to recognize participation, achievement, contribution or appreciation.",cb:["Recipient name and recognition title", "Issuer, date and signature areas", "Certificate border and visual theme"],ov:"A formal certificate design to recognize participation, achievement, contribution or appreciation.",req:["Certificate title and wording", "Recipient name or blank name field", "Issuer name, date and signatory details", "Logo, colours and certificate size"],w:["One appreciation certificate template", "Editable recipient field where available", "High-resolution PDF or image export", "Print-friendly layout"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Bulk name personalization, serial numbering, certificate verification QR and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:44,n:"Experience Certificate Design",p:199,d:"A professional experience certificate layout for an organization to document an employee’s role and service period.",cb:["Company identity and employee details", "Designation and employment period", "Authorized signatory and issue date"],ov:"A professional experience certificate layout for an organization to document an employee’s role and service period.",req:["Company name and logo", "Employee name and designation", "Employment start/end dates and approved wording", "Issue date and authorized signatory"],w:["One experience certificate layout", "Clear formal document formatting", "PDF export and print-ready page setup", "Editable text layout where available"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Drafting legal/HR wording, bulk generation, verification QR and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:45,n:"Offer Letter Design",p:199,d:"A branded offer letter template that presents employment position, joining details and approved offer terms.",cb:["Company branding and candidate details", "Position, joining date and reporting details", "Offer terms and signature section"],ov:"A branded offer letter template that presents employment position, joining details and approved offer terms.",req:["Company name and logo", "Candidate name and job title", "Joining date and approved offer content", "Salary/terms supplied by the client and signatory"],w:["One offer letter template", "Structured sections for supplied offer details", "PDF export and print-ready layout", "Editable layout where available"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"HR/legal content drafting, e-signature integration, bulk generation and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:46,n:"Invoice Template Design",p:199,d:"A branded invoice template that organizes seller and buyer details, item descriptions, totals and payment information.",cb:["Business and customer information areas", "Item, quantity, rate and total columns", "Tax, payment and bank-detail sections if supplied"],ov:"A branded invoice template that organizes seller and buyer details, item descriptions, totals and payment information.",req:["Business name, logo and address", "Invoice fields and numbering preference", "Tax labels/rates and payment details supplied by client", "Preferred page size and currency"],w:["One invoice template design", "Clear item and total sections", "PDF export and print-ready layout", "Editable template where available"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Automated billing software, tax compliance review, e-invoice integration and accounting integrations are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:47,n:"Quotation Template Design",p:199,d:"A professional quotation layout for presenting products or services, pricing, terms and validity to customers.",cb:["Company and customer details", "Itemized service/product pricing", "Terms, validity and approval area"],ov:"A professional quotation layout for presenting products or services, pricing, terms and validity to customers.",req:["Company logo and contact details", "Customer information fields", "Items, prices and tax details supplied", "Terms, validity period and page size"],w:["One quotation template", "Itemized pricing and total layout", "PDF export and print-ready setup", "Editable layout where available"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Automated quotation software, CRM integration, calculations and bulk document generation are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:48,n:"Business Stamp Design",p:149,d:"A simple business stamp artwork prepared with the organization’s name and requested stamp wording.",cb:["Business name and stamp text", "Requested shape and layout", "Clear artwork suitable for stamp production"],ov:"A simple business stamp artwork prepared with the organization’s name and requested stamp wording.",req:["Exact business name and wording", "Preferred round, rectangular or other shape", "Required registration/contact text", "Stamp dimensions or vendor specifications"],w:["One stamp artwork design", "High-contrast layout", "High-resolution PNG or PDF export", "Production-ready dimensions based on supplied specifications"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Physical stamp manufacturing, legal validation of stamp wording and delivery are not included.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:49,n:"QR Code Visiting Card",p:249,d:"A visiting card design that includes a QR code linking to a supplied website, contact profile or digital destination.",cb:["Name, role and contact details", "Branding and social/contact information", "QR code linked to client-provided destination"],ov:"A visiting card design that includes a QR code linking to a supplied website, contact profile or digital destination.",req:["All visiting card details", "Logo and brand colours", "Final URL or QR destination content", "Card size and preferred style"],w:["One QR visiting card design", "QR code placement and visual styling", "Digital PDF or image export", "QR scan check against the supplied destination"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"QR landing-page creation, destination hosting, dynamic QR subscriptions and printed cards are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:50,n:"Digital Portfolio Design",p:499,d:"A visual portfolio that presents a person’s or business’s profile, selected work, services and contact information.",cb:["Profile/about section", "Projects, services or work samples", "Contact and social links"],ov:"A visual portfolio that presents a person’s or business’s profile, selected work, services and contact information.",req:["Bio or company introduction", "Project images and descriptions", "Services, skills or achievements", "Contact details and brand references"],w:["One digital portfolio design within agreed page count", "Consistent visual theme and section hierarchy", "PDF presentation export", "Clickable links where supported by the chosen format"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Website development, custom domain, hosting, copywriting, extensive image editing and extra pages are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:51,n:"Marriage Biodata Design",p:199,d:"A tasteful marriage biodata layout that arranges personal, educational, professional and family details for sharing.",cb:["Personal and contact information", "Education, profession and family details", "Optional photograph and preferences section"],ov:"A tasteful marriage biodata layout that arranges personal, educational, professional and family details for sharing.",req:["Personal details and photo", "Education and profession", "Family information to be included", "Preferred language, colours and layout"],w:["One marriage biodata design", "Organized information sections", "High-resolution PDF or image export", "Print-friendly page setup if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Writing or verifying personal details, translation, multiple versions and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:52,n:"Church Invitation Design",p:199,d:"An invitation design for church services, celebrations or community events, with event details and suitable visual styling.",cb:["Church or organization name", "Event title, date, time and venue", "Theme, scripture/message or contact details if supplied"],ov:"An invitation design for church services, celebrations or community events, with event details and suitable visual styling.",req:["Church name and logo", "Event name and invitation text", "Date, time and venue", "Language, colours and reference style"],w:["One church invitation design", "Event information and supplied message layout", "Digital PDF or image export", "Print-ready layout if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Custom illustrations, multiple language versions, animated invitation and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:53,n:"Event Pass Design",p:149,d:"An event entry pass design with event branding, attendee or pass details and optional QR/barcode placement.",cb:["Event name, date and venue", "Pass type or attendee information", "Optional serial number or QR section"],ov:"An event entry pass design with event branding, attendee or pass details and optional QR/barcode placement.",req:["Event logo and title", "Date, venue and pass category", "Dimensions and required attendee fields", "QR/barcode data if supplied"],w:["One event pass template", "Pass information and branding layout", "Print-ready PDF or image export", "Numbered/bulk versions if separately agreed"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Ticketing platform, live QR validation, access-control system and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:54,n:"Membership Card Design",p:199,d:"A membership card layout for clubs, organizations or businesses, showing member identity and membership details.",cb:["Organization branding", "Member name and membership number", "Validity date and optional QR code"],ov:"A membership card layout for clubs, organizations or businesses, showing member identity and membership details.",req:["Organization logo and name", "Member fields and card dimensions", "Validity or membership category", "Photo and optional QR/barcode data"],w:["One membership card template", "Member detail layout", "Print-ready PDF or image export", "Front/back design if included in agreed scope"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Membership database, automated renewals, QR verification system, bulk personalization and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:55,n:"Gift Voucher Design",p:199,d:"An attractive gift voucher layout showing the offer, value, recipient details and redemption information.",cb:["Brand name and voucher value/offer", "Voucher code or validity area", "Redemption terms and contact details"],ov:"An attractive gift voucher layout showing the offer, value, recipient details and redemption information.",req:["Business logo and name", "Voucher amount or offer wording", "Validity and redemption terms", "Voucher size and theme"],w:["One gift voucher design", "Offer and redemption details layout", "Digital image or PDF export", "Print-ready setup if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Voucher code generation, redemption tracking software, automated campaigns and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:56,n:"Coupon Design",p:149,d:"A promotional coupon design that highlights a discount or offer with clear validity and redemption instructions.",cb:["Offer or discount headline", "Coupon code and validity details", "Terms and redemption instructions"],ov:"A promotional coupon design that highlights a discount or offer with clear validity and redemption instructions.",req:["Business name and logo", "Discount/offer details", "Coupon code and expiry date", "Terms, size and preferred theme"],w:["One coupon design", "Offer, code and terms layout", "High-resolution PDF or image export", "Print-ready version if requested"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Coupon tracking system, unique code generation, campaign strategy and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:57,n:"Certificate Frame Design",p:199,d:"A decorative certificate frame layout that gives certificates a polished and consistent presentation.",cb:["Certificate title and border theme", "Logo, recipient and issuer areas", "Signature and date placement"],ov:"A decorative certificate frame layout that gives certificates a polished and consistent presentation.",req:["Certificate wording and title", "Logo and organization details", "Recipient and signatory fields", "Preferred size, colours and border style"],w:["One certificate frame/template design", "Decorative border and content layout", "High-resolution PDF or image export", "Print-ready page setup"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Certificate content writing, bulk name entry, physical framing and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:58,n:"Restaurant Table Tent Design",p:199,d:"A tabletop display design for restaurants to promote menus, offers, QR ordering or featured items.",cb:["Restaurant name and brand style", "Menu items, offer or promotional message", "QR code or contact details if supplied"],ov:"A tabletop display design for restaurants to promote menus, offers, QR ordering or featured items.",req:["Restaurant logo and name", "Menu/offer content and prices", "Table tent dimensions or fold format", "QR destination and brand colours"],w:["One table tent design", "Front/back or panel layout based on agreed format", "Print-ready PDF export", "High-resolution preview"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Menu writing, QR ordering website, menu photography, additional panels and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:59,n:"School Timetable Design",p:149,d:"A clear timetable layout that organizes school periods, subjects, teachers and break times for easy reference.",cb:["School name, class and section", "Days, periods and subject details", "Teacher names and break timings if needed"],ov:"A clear timetable layout that organizes school periods, subjects, teachers and break times for easy reference.",req:["School logo and name", "Class/section and academic year", "Day-wise subject and period schedule", "Teacher names and preferred colours"],w:["One school timetable design", "Organized day and period grid", "Printable PDF or image export", "Class-specific alternate versions are quoted separately"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Timetable planning, automatic scheduling software, bulk class versions and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"},
-{no:60,n:"Daily Planner Design",p:199,d:"A daily planner page that helps users organize priorities, tasks, appointments, notes and daily goals.",cb:["Date and daily priority sections", "Task checklist and schedule area", "Notes, reminders or goals section"],ov:"A daily planner page that helps users organize priorities, tasks, appointments, notes and daily goals.",req:["Preferred planner sections", "Page size and orientation", "Brand/personal colours and style", "Any specific labels or habit trackers"],w:["One daily planner page design", "Sections for schedule, tasks and notes", "Printable PDF or image export", "Reusable blank template"],f:["Client Brief::Text, images, brand assets and design size", "Canva Design Layout::Template selection, visual hierarchy, colours and typography", "Review & Revisions::Client feedback and agreed corrections", "Final Export::PDF / PNG / JPG based on intended use"],a:"This is a graphic-design workflow, not a custom software system. The design is prepared in Canva and exported in the agreed format. Interactive functions, live databases or website features are not included unless separately scoped.",flow:["Share the content, images, logo and design requirements", "Confirm size, style, output format and starting-price scope", "Create the first layout in Canva", "Share a preview for review and agreed revisions", "Export and deliver the final design files"],tools:"Canva design platform; client-supplied logos, photographs, text and brand assets; PDF, PNG or JPG export depending on the final use.",bx:"Full planner books, dated multi-page planners, interactive PDF fields and printing are quoted separately.",time:"Confirmed after the content, design size, revision scope and required output format are agreed.",sum:"Brief & assets → Canva layout → Preview → Revisions → Final export"}];
-const SW3=[
-{no:21,ic:9,n:"ERP Software Development",p:14999,d:"A centralized business platform that connects departments such as finance, sales, purchasing, inventory and HR through shared information.",cb:["Central dashboard for business departments", "Connected modules with role-based access", "Reports, approvals and shared records"],ov:"An ERP system connects finance, sales, purchasing, inventory and HR in one platform so every department works from the same, up-to-date information.",req:["Company structure and departments", "Modules required (finance, sales, purchase, inventory, HR)", "Approval and reporting rules", "User roles and access permissions", "Domain and hosting preference"],w:["Central admin dashboard and login", "Department modules agreed in scope", "Shared customer, vendor and item records", "Approval workflows for agreed processes", "Role-based access control", "Cross-department reports"],f:["Staff Browser::Secure login and role-based access", "ERP Dashboard::Finance, sales, purchase, inventory and HR", "Backend API::Business rules, approvals and permissions", "Database::Shared department records"],a:"Departments work from one dashboard connected to common backend APIs and a single database, so a sale, purchase or stock change is visible to every connected module. Each user sees only the modules their role allows.",roles:"Super Admin, Department Manager, Accountant, Sales Staff, HR Manager and Employee",flow:["Share requirements and department processes", "Agree modules, roles and scope", "Design the dashboard and module screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; role-based access, and PDF/Excel report export.",bx:"Statutory accounting and tax compliance setup, payroll tax rules, third-party software sync, mobile apps, multi-branch support and large-scale data migration. Confirm these before work starts.",time:"Confirmed after the number of modules, departments and integrations are agreed.",sum:"Department setup → Master data → Transactions → Approvals → Cross-module reports"},
-{no:22,ic:11,n:"Hospital Management System",p:12999,d:"A hospital operations system that organizes patient registration, appointments, doctor schedules, admissions, billing and department records.",cb:["Patient and appointment management", "Doctor, staff and department records", "Admission, billing and operational reports"],ov:"A Hospital Management System organizes patient registration, appointments, doctor schedules, admissions, billing and department records in one platform.",req:["Hospital profile, departments and doctors", "Patient registration fields", "Appointment and admission process", "Billing items and payment methods", "User roles and access permissions"],w:["Admin dashboard and staff login", "Patient registration and records", "Appointment and doctor schedule management", "Admission and discharge records", "Billing and payment records", "Department and operational reports"],f:["Hospital Staff Browser::Secure login and role permissions", "Hospital Dashboard::Patients, appointments and admissions", "Backend API::Scheduling, billing and access rules", "Database::Patient, staff and billing records"],a:"Front-desk, doctors and billing staff use role-based screens connected to secure backend APIs. Patient and billing records are stored centrally and shown according to each user's permissions.",roles:"Super Admin, Receptionist, Doctor, Nurse, Billing Staff and Pharmacist",flow:["Share requirements and hospital workflow", "Agree modules, roles and scope", "Design patient, doctor and billing screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; secure authentication, and PDF reports for bills and summaries.",bx:"Pharmacy and laboratory modules, insurance or claim processing, medical-device integration, patient mobile app, SMS/WhatsApp reminders and medical-record compliance review. Confirm these before work starts.",time:"Confirmed after departments, user roles and required modules are agreed.",sum:"Patient registration → Appointment → Consultation → Admission → Billing → Reports"},
-{no:23,ic:2,n:"Learning Management System (LMS)",p:9999,d:"An online learning platform where administrators and instructors publish courses, manage learners, share lessons and track learning progress.",cb:["Course and lesson management", "Learner enrollment and assessments", "Progress tracking and basic reports"],ov:"A Learning Management System lets administrators and instructors publish courses and lessons, enrol learners, run assessments and track learning progress online.",req:["Course categories and lesson content", "Instructor and learner roles", "Assessment and quiz formats", "Progress and completion rules", "Branding, domain and hosting preference"],w:["Admin and instructor dashboard", "Course and lesson management", "Learner registration and enrollment", "Quizzes and assessments", "Progress tracking", "Basic learner and course reports"],f:["Learner / Instructor Browser::Secure login and role access", "Learning Portal::Courses, lessons and quizzes", "Backend API::Enrollment, scoring and progress rules", "Database::Courses, learners and results"],a:"Instructors publish lessons and assessments through the portal. The backend records enrollments and results, and learners see their own courses and progress.",roles:"Admin, Instructor and Learner",flow:["Share requirements and course structure", "Agree modules, roles and scope", "Design admin, instructor and learner screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; file storage for lesson materials, and PDF certificates or reports.",bx:"Live classes or video conferencing, online payments, certificate verification, SCORM/third-party LMS integration, mobile apps and large video hosting. Confirm these before work starts.",time:"Confirmed after course volume, user roles and assessment features are agreed.",sum:"Course creation → Learner enrollment → Lesson access → Assessment → Progress tracking → Reports"},
-{no:24,ic:7,n:"Attendance Management System",p:4999,d:"A digital system for recording attendance, working hours, shifts, late arrivals, absences and daily or monthly attendance summaries.",cb:["Employee or student attendance records", "Shift, holiday and leave settings", "Daily and monthly attendance reports"],ov:"An Attendance Management System records attendance, working hours, shifts, late arrivals and absences, with daily and monthly summaries.",req:["Employee or student list", "Shift, working-hour and holiday rules", "Late and absence marking rules", "Leave settings", "Report format required"],w:["Admin dashboard and login", "Employee or student records", "Daily attendance marking", "Shift, holiday and leave settings", "Late and absence tracking", "Daily and monthly attendance reports"],f:["Admin / Staff Browser::Secure login and role access", "Attendance Dashboard::Daily marking and summaries", "Backend API::Shift, late and absence rules", "Database::Attendance and leave records"],a:"Authorised users mark or review attendance through the dashboard. The backend applies shift and holiday rules and stores records used for daily and monthly reports.",roles:"Admin, Manager, Teacher or Supervisor, and Employee or Student",flow:["Share requirements and attendance rules", "Agree modules, roles and scope", "Design attendance and report screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; Excel/PDF report export.",bx:"Biometric or RFID devices, face recognition, GPS check-in, payroll integration, SMS/WhatsApp alerts and mobile apps. Confirm these before work starts.",time:"Confirmed after the number of users, shift rules and report needs are agreed.",sum:"Shift setup → Attendance marking → Late/absence check → Leave adjustment → Monthly report"},
-{no:25,ic:8,n:"Payroll Management System",p:6999,d:"A payroll tool that organizes employee salary details, earnings, deductions, payroll periods and payslip generation.",cb:["Employee salary profiles", "Earnings, deductions and payroll records", "Payslip generation and summaries"],ov:"A Payroll Management System organizes employee salary details, earnings, deductions and payroll periods, and generates payslips and summaries.",req:["Employee list and salary structure", "Earnings and deduction components", "Payroll period and payment cycle", "Attendance or leave inputs", "Payslip format and company details"],w:["Admin dashboard and login", "Employee salary profiles", "Earnings and deduction setup", "Payroll period processing records", "Payslip generation (PDF)", "Payroll summary reports"],f:["HR / Accountant Browser::Secure login and role access", "Payroll Dashboard::Salary profiles and payroll runs", "Backend API::Earnings, deductions and totals", "Database::Salary and payslip records"],a:"HR or accounts staff enter or import salary details and run a payroll period. The backend calculates configured earnings and deductions and stores the records used for payslips.",roles:"Super Admin, HR Manager, Accountant and Employee",flow:["Share requirements and salary structure and payroll rules", "Agree modules, roles and scope", "Design payroll and payslip screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF payslip generation.",bx:"Automated statutory calculations (tax, PF/ESI and similar), bank-transfer integration, attendance-system sync, compliance filing and mobile apps. Confirm applicable compliance requirements before work starts.",time:"Confirmed after employee count, salary components and payroll rules are agreed.",sum:"Salary setup → Attendance input → Payroll processing → Payslip generation → Summary report"},
-{no:26,ic:8,n:"POS (Point of Sale) System",p:6999,d:"A sales and billing system for shops and service businesses to manage products, checkout, receipts, payments and daily sales.",cb:["Product selection and checkout screen", "Billing, discounts, tax and receipts", "Sales records and daily reports"],ov:"A POS system lets shops and service businesses select products, bill customers, apply discounts and tax, print receipts and review daily sales.",req:["Business details and logo", "Product list, prices and categories", "Tax, discount and receipt settings", "Payment methods accepted", "Cashier and manager roles"],w:["Cashier checkout screen", "Product and category management", "Billing with discounts and configured tax", "Receipt generation (print/PDF)", "Payment method records", "Daily sales reports"],f:["Cashier Browser::Secure login and role access", "POS Screen::Product selection and checkout", "Backend API::Totals, tax and payment records", "Database::Products, sales and receipts"],a:"The cashier selects products on the checkout screen, and the backend calculates totals and configured tax and saves the sale. Managers review sales through reports.",roles:"Admin, Manager and Cashier",flow:["Share requirements and shop billing process", "Agree modules, roles and scope", "Design the checkout and report screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF/thermal-style receipt layout and optional barcode scanner support.",bx:"Barcode scanner and printer hardware, payment gateway or card machine integration, inventory sync, multi-store support, offline mode and GST/e-invoice integration. Confirm these before work starts.",time:"Confirmed after the product volume, receipt format and integrations are agreed.",sum:"Product selection → Quantity entry → Discount and tax → Payment → Receipt → Daily report"},
-{no:27,ic:9,n:"Project Management Software",p:7999,d:"A team workspace for planning projects, creating tasks, assigning responsibilities, setting deadlines and monitoring progress.",cb:["Project and task creation", "Team assignments and due dates", "Task status and progress tracking"],ov:"Project Management Software gives teams a workspace to plan projects, create and assign tasks, set deadlines and monitor progress.",req:["Team members and roles", "Project and task fields", "Status stages and priorities", "Deadline and notification needs", "Reporting requirements"],w:["Dashboard and user login", "Project creation and management", "Task assignment and due dates", "Status and progress tracking", "Comments and activity history", "Progress reports"],f:["Team Browser::Secure login and role access", "Project Dashboard::Projects, tasks and deadlines", "Backend API::Assignment, status and permissions", "Database::Projects, tasks and activity"],a:"Managers create projects and tasks and assign them to team members. The backend stores status changes and activity so progress can be tracked in the dashboard and reports.",roles:"Admin, Project Manager, Team Member and Client (view-only)",flow:["Share requirements and project workflow", "Agree modules, roles and scope", "Design project, task and progress screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; drag-and-drop task board components.",bx:"Time tracking with invoicing, Gantt charts, file-sharing integrations, email/Slack notifications, client portals and mobile apps. Confirm these before work starts.",time:"Confirmed after the number of users, workflows and integrations are agreed.",sum:"Project creation → Task assignment → Status update → Progress tracking → Report"},
-{no:28,ic:11,n:"Customer Support / Helpdesk System",p:6999,d:"A support platform that turns customer questions and issues into tickets, assigns them to agents and tracks resolution status.",cb:["Customer ticket submission", "Agent assignment and ticket status", "Conversation history and support reports"],ov:"A helpdesk system turns customer questions and issues into tickets, assigns them to support agents and tracks them through to resolution.",req:["Support categories and priority levels", "Ticket form fields", "Agent and manager roles", "Status and escalation rules", "Report requirements"],w:["Customer ticket submission form", "Agent dashboard and ticket assignment", "Ticket status tracking", "Conversation history per ticket", "Basic email notification setup, if agreed", "Support reports"],f:["Customer / Agent Browser::Ticket submission and secure agent login", "Helpdesk Dashboard::Tickets, status and replies", "Backend API::Assignment and status rules", "Database::Tickets and conversation history"],a:"Customers submit tickets, which the backend stores and assigns to agents. Agents reply and update status, and the full conversation history is kept with each ticket.",roles:"Admin, Support Manager, Support Agent and Customer",flow:["Share requirements and support workflow", "Agree modules, roles and scope", "Design ticket and agent screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; optional email notification service.",bx:"Live chat, WhatsApp or phone integration, SLA automation, knowledge-base portal, AI auto-replies and mobile apps. Confirm these before work starts.",time:"Confirmed after ticket categories, agent roles and notification needs are agreed.",sum:"Ticket submission → Agent assignment → Reply → Status update → Resolution → Support report"},
-{no:29,ic:6,n:"Real Estate Management Software",p:9999,d:"A property management platform for organizing listings, owners, buyers, enquiries, site visits and sales or rental opportunities.",cb:["Property listings with photos and details", "Buyer, owner and tenant records", "Enquiry and site-visit tracking"],ov:"A Real Estate Management Software platform organizes property listings, owners, buyers, tenants, enquiries and site visits in one place.",req:["Property types and listing fields", "Owner, buyer and tenant details", "Enquiry and site-visit process", "Photos and documents to store", "User roles and access permissions"],w:["Admin dashboard and login", "Property listings with photos and details", "Owner, buyer and tenant records", "Enquiry tracking", "Site-visit scheduling", "Sales or rental pipeline reports"],f:["Agent / Admin Browser::Secure login and role access", "Property Dashboard::Listings, enquiries and visits", "Backend API::Search, status and permissions", "Database::Properties, contacts and enquiries"],a:"Agents add property listings with photos and track every enquiry and site visit. Records for owners, buyers and tenants are stored centrally and filtered by role.",roles:"Admin, Agent, Owner and Customer",flow:["Share requirements and listing and enquiry process", "Agree modules, roles and scope", "Design listing and enquiry screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; image storage for property photos.",bx:"Online payments, rent-collection automation, legal agreement generation, map or portal integrations, WhatsApp automation and mobile apps. Confirm these before work starts.",time:"Confirmed after the listing volume, roles and integrations are agreed.",sum:"Property listing → Enquiry → Site visit → Negotiation → Sale or rental → Report"},
-{no:30,ic:4,n:"Restaurant Management System",p:7999,d:"A restaurant operations system for managing menus, tables, customer orders, kitchen preparation, billing and sales activity.",cb:["Menu, table and order management", "Kitchen order status", "Billing, receipts and sales reports"],ov:"A Restaurant Management System handles menus, tables, customer orders, kitchen preparation, billing and sales activity.",req:["Menu categories, items and prices", "Table layout", "Order and kitchen process", "Tax and billing settings", "Staff roles"],w:["Admin dashboard and login", "Menu and category management", "Table and order management", "Kitchen order status screen", "Billing and receipts", "Sales reports"],f:["Staff Browser::Secure login and role access", "Restaurant Dashboard::Tables, orders and menu", "Backend API::Order, billing and status rules", "Database::Menu, orders and sales"],a:"Waiters create orders against tables, the kitchen screen shows order status, and the backend produces bills and sales records from the same order data.",roles:"Admin, Manager, Waiter, Kitchen Staff and Cashier",flow:["Share requirements and restaurant workflow", "Agree modules, roles and scope", "Design order, kitchen and billing screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; PDF/thermal-style receipt layout.",bx:"Online food ordering and delivery integration, QR table ordering, inventory sync, payment gateway, multi-branch support and mobile apps. Confirm these before work starts.",time:"Confirmed after the menu size, table count and workflow are agreed.",sum:"Table selection → Order → Kitchen preparation → Serving → Billing → Sales report"},
-{no:31,ic:7,n:"Logistics & Delivery Management System",p:12999,d:"A delivery operations platform that records shipments, assigns drivers, tracks delivery stages and stores proof-of-delivery updates.",cb:["Shipment and delivery records", "Driver and delivery assignments", "Delivery status and proof-of-delivery"],ov:"A logistics platform that records shipments, assigns drivers, tracks delivery stages and stores proof-of-delivery updates.",req:["Shipment and customer fields", "Delivery stages and statuses", "Driver and vehicle details", "Proof-of-delivery requirements", "User roles and access permissions"],w:["Admin dashboard and login", "Shipment and delivery records", "Driver and vehicle assignment", "Delivery status tracking", "Proof-of-delivery upload", "Delivery reports"],f:["Dispatcher / Driver Browser::Secure login and role access", "Delivery Dashboard::Shipments, drivers and status", "Backend API::Assignment and status rules", "Database::Shipments, drivers and proof records"],a:"Dispatchers create shipments and assign drivers. Drivers update delivery stages and upload proof, and the backend keeps the full history for each shipment.",roles:"Admin, Dispatcher, Driver and Customer",flow:["Share requirements and delivery process", "Agree modules, roles and scope", "Design dispatch and driver screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; Node.js and Express; MySQL or PostgreSQL; image upload for proof of delivery.",bx:"Live GPS tracking, route optimisation, driver mobile app, SMS/WhatsApp alerts, courier-partner APIs and e-way bill integration. Confirm these before work starts.",time:"Confirmed after shipment volume, driver count and tracking needs are agreed.",sum:"Shipment entry → Driver assignment → In transit → Delivery → Proof upload → Report"},
-{no:32,ic:11,n:"AI Chatbot Development",p:9999,d:"A conversational assistant that answers common questions, guides visitors through tasks and can hand requests to a human support team.",cb:["Website chatbot interface", "Approved FAQ or knowledge integration", "Human handoff and basic chat records"],ov:"An AI chatbot answers common questions, guides visitors through tasks and can pass requests to a human support team.",req:["Approved FAQs or knowledge content", "Chatbot purpose and tone", "Website or app where it will appear", "Human handoff rules", "Languages required"],w:["Website chatbot interface", "Approved FAQ or knowledge integration", "Response rules and fallback messages", "Human handoff option", "Basic chat records", "Testing with agreed sample questions"],f:["Visitor Browser::Chat widget on the website", "Chatbot Interface::Messages and quick replies", "Backend API::Prompt, rules and handoff logic", "AI Service + Chat Records::Answers from approved content"],a:"Visitor questions go to a backend that sends them, with the approved knowledge content, to an AI service and returns the answer. Requests the bot cannot handle can be passed to a person.",roles:"Admin, Support Agent and Visitor",flow:["Share requirements and approved knowledge content", "Agree modules, roles and scope", "Design the chat widget and admin screens", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"HTML/CSS/JavaScript or React.js; Node.js and Express; an AI language-model API; a database for chat records.",bx:"Voice bots, WhatsApp or Telegram channels, multilingual training, CRM integration, AI usage fees and ongoing content updates. Confirm these before work starts.",time:"Confirmed after the knowledge content, channels and handoff rules are agreed.",sum:"Visitor question → Knowledge match → AI answer → Human handoff if needed → Chat record"},
-{no:33,ic:12,n:"AI Integration Services",p:7999,d:"Adds selected AI capabilities to an existing application or workflow, such as text assistance, classification, extraction or intelligent search.",cb:["AI API connection to an existing system", "Input validation and response handling", "Agreed workflow integration and testing"],ov:"AI Integration adds selected AI features to an existing application or workflow, such as text assistance, classification, data extraction or intelligent search.",req:["Existing application or workflow details", "AI feature required", "Sample inputs and expected outputs", "Data privacy requirements", "API access or hosting details"],w:["AI API connection to the existing system", "Input validation and response handling", "Agreed workflow integration", "Error handling and fallback behaviour", "Testing with agreed samples", "Short usage notes"],f:["Existing App::User action or data input", "Integration Layer::Validation and request formatting", "AI Service API::Model processing", "Application Output::Result shown or stored"],a:"The existing application sends validated input to an AI service through a backend integration layer. The result is checked and returned to the application for display or storage.",roles:"Admin and Application User",flow:["Share requirements and the target workflow", "Agree modules, roles and scope", "Design the integration points", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"Node.js, Python or the existing application's language; AI provider API; secure API-key storage.",bx:"AI usage fees, model training or fine-tuning, large-volume processing, rebuilding the existing application and legal or privacy review. Confirm these before work starts.",time:"Confirmed after the AI feature, data sources and test samples are agreed.",sum:"Input → Validation → AI request → Response check → Application output"},
-{no:34,ic:10,n:"Mobile Application Development",p:14999,d:"A mobile app for Android and/or iOS that gives users access to a business service, content or workflow through a mobile-friendly interface.",cb:["Mobile screens and user navigation", "Login and agreed app features", "Backend/API connection where required"],ov:"A mobile application gives users access to a business service, content or workflow through a mobile-friendly interface on Android and/or iOS.",req:["App purpose and feature list", "Target platform (Android, iOS or both)", "Brand, logo and colours", "Login and user roles", "Backend or API requirements"],w:["Mobile screens and navigation", "User login and agreed app features", "Backend/API connection where required", "Testing on agreed devices", "Build file delivery (APK or agreed format)", "Handover notes"],f:["Mobile User::App on phone", "Mobile App::Screens and navigation", "Backend API::Business rules and authentication", "Database::App data and user records"],a:"The app screens call secure backend APIs for login and data. The backend validates requests and reads or writes the database, so content stays in step across users.",roles:"Admin and App User",flow:["Share requirements and app features", "Agree modules, roles and scope", "Design the screens and navigation", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React Native, Flutter or native Android/iOS as agreed; Node.js and Express APIs; MySQL, PostgreSQL or Firebase.",bx:"App-store developer accounts and publishing fees, push notifications, payment integration, offline mode, advanced device features and ongoing maintenance. Confirm these before work starts.",time:"Confirmed after the feature list, platforms and backend needs are agreed.",sum:"App login → Feature screens → API request → Data update → Result on screen"},
-{no:35,ic:12,n:"API Development & Integration",p:4999,d:"Connects applications and services so they can securely exchange data and use each other's functionality through defined APIs.",cb:["API endpoint development or connection", "Authentication and data validation", "Error handling and API documentation"],ov:"API development and integration lets applications and services exchange data securely and use each other's functionality through defined APIs.",req:["Systems to be connected", "Data to be exchanged", "Authentication method", "Expected request and response formats", "Third-party API documentation, if any"],w:["API endpoint development or connection", "Authentication and data validation", "Error handling and responses", "API documentation", "Testing with agreed scenarios", "Integration notes"],f:["Client Application::Sends requests", "API Layer::Endpoints and authentication", "Business Logic::Validation and processing", "Database / Third-Party Service::Data source or partner API"],a:"A client application calls authenticated API endpoints. The API validates the request, runs the agreed logic against the database or a partner service and returns a clear success or error response.",roles:"Admin, Developer and Application User",flow:["Share requirements and the data and systems involved", "Agree modules, roles and scope", "Design the endpoints and data formats", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"Node.js and Express (or the agreed backend language); REST/JSON; JWT or API-key authentication; API documentation tooling.",bx:"Third-party API fees, rate-limit upgrades, high-traffic scaling, webhooks to many systems, SDK creation and ongoing support. Confirm these before work starts.",time:"Confirmed after the number of endpoints and systems are agreed.",sum:"Request → Authentication → Validation → Processing → Response → Error handling"},
-{no:36,ic:12,n:"Cloud-Based Application Development",p:14999,d:"A web application hosted on cloud infrastructure, allowing authorized users to access application features and data over the internet.",cb:["Cloud-hosted application setup", "Database and file storage connection", "Deployment and basic monitoring setup"],ov:"A cloud-based application is a web application hosted on cloud infrastructure so authorised users can reach its features and data over the internet.",req:["Application features and users", "Preferred cloud provider, if any", "Data and file storage needs", "Security and backup expectations", "Expected number of users"],w:["Cloud-hosted application setup", "Database and file storage connection", "Secure login and access control", "Deployment to the agreed environment", "Basic monitoring setup", "Deployment notes"],f:["User Browser::Secure access over the internet", "Cloud-Hosted App::Frontend and backend services", "Cloud Storage::Files and assets", "Cloud Database::Application data"],a:"The application runs on cloud servers and connects to a managed database and file storage. Users sign in from any browser while the cloud environment handles hosting and availability.",roles:"Admin and Application User",flow:["Share requirements and application and hosting needs", "Agree modules, roles and scope", "Design the cloud architecture", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js; Node.js and Express; MySQL or PostgreSQL; cloud hosting such as AWS, Google Cloud or Azure; cloud file storage.",bx:"Cloud hosting charges, custom domain and SSL fees, auto-scaling, high-availability setups, advanced monitoring and security audits. Confirm these before work starts.",time:"Confirmed after the application scope, user volume and hosting choice are agreed.",sum:"Application build → Cloud setup → Database connection → Deployment → Monitoring"},
-{no:37,ic:9,n:"Admin Dashboard Development",p:4999,d:"A centralized control panel where administrators can view key information, manage records, monitor activity and configure application settings.",cb:["Dashboard cards, tables and charts", "Search, filters and record management", "Admin access and responsive layout"],ov:"An admin dashboard is a central control panel where administrators view key information, manage records, monitor activity and change application settings.",req:["Data and records to manage", "Key figures and charts required", "Admin roles and permissions", "Search and filter needs", "Brand colours and logo"],w:["Admin login and layout", "Dashboard cards, tables and charts", "Search, filters and record management", "Admin access control", "Responsive layout for desktop, tablet and mobile", "Basic settings screen"],f:["Admin Browser::Secure login", "Dashboard::Cards, charts and tables", "Backend API::Data queries and permissions", "Database::Application records"],a:"Admins sign in and see summary cards and charts drawn from backend APIs. Tables let them search, filter and edit records, with changes saved to the database.",roles:"Super Admin, Admin and Viewer",flow:["Share requirements and data and reporting needs", "Agree modules, roles and scope", "Design the dashboard layout", "Build frontend, backend and database", "Test workflows, permissions and reports", "Review, revise and deploy"],tools:"React.js or HTML/CSS/JavaScript; a chart library; Node.js and Express; MySQL or PostgreSQL.",bx:"Real-time data streams, complex analytics, data import from many sources, custom report exports, multi-language support and extra admin modules. Confirm these before work starts.",time:"Confirmed after the number of screens, data sources and charts are agreed.",sum:"Admin login → Dashboard overview → Search and filter → Edit records → Settings"},
-{no:38,ic:9,n:"Database Design & Development",p:3999,d:"A structured data foundation for an application, with organized tables or collections, relationships, indexes and reliable data access.",cb:["Database structure and relationships", "Tables, collections and indexes", "Data validation and backup guidance"],ov:"Database design creates a structured data foundation for an application, with organized tables or collections, relationships, indexes and reliable data access.",req:["Application purpose and main data", "Existing data or spreadsheets, if any", "Relationships between data", "Expected data volume", "Preferred database type"],w:["Database structure and relationships", "Tables, collections and indexes", "Data validation rules", "Sample data or import scripts, if agreed", "Backup guidance", "Database documentation"],f:["Requirements::Data to be stored", "Data Model::Tables and relationships", "Database::Indexes and validation", "Application::Reads and writes data"],a:"The data requirements are turned into a model of tables or collections and their relationships. Indexes and validation rules are added so the application can read and write data reliably.",roles:"Database Administrator, Developer and Application",flow:["Share application and data requirements", "Agree database type and scope", "Design tables and relationships", "Create the database and indexes", "Test queries and validation", "Review, revise and deliver"],tools:"MySQL, PostgreSQL or MongoDB as agreed; schema design diagrams; SQL or migration scripts.",bx:"Large-scale data migration, performance tuning for heavy traffic, database hosting, automated backup systems and ongoing administration. Confirm these before work starts.",time:"Confirmed after the data volume and number of tables are agreed.",sum:"Requirements → Data model → Tables and indexes → Validation → Documentation"},
-{no:39,ic:7,n:"Software Testing & Debugging",p:2999,d:"A quality-checking service that tests agreed application features, identifies defects, documents issues and verifies fixes.",cb:["Functional and compatibility testing", "Bug reports with reproduction notes", "Retesting and final test summary"],ov:"Software testing and debugging checks agreed application features, finds defects, documents them and verifies the fixes.",req:["Application or website to test", "Features and devices to cover", "Existing known issues", "Test accounts or access details", "Reporting format required"],w:["Functional and compatibility testing", "Bug reports with reproduction notes", "Fixes for agreed issues (where included)", "Retesting after fixes", "Final test summary", "Recommendations for remaining issues"],f:["Application Under Test::Agreed features", "Test Plan::Cases and devices", "Bug Reports::Issues with steps", "Retest::Verified fixes and summary"],a:"Agreed features are tested against a test plan on the chosen browsers or devices. Each defect is documented with steps to reproduce, and fixes are retested before the summary report.",roles:"Client, Tester and Developer",flow:["Share the application and test scope", "Agree features, devices and price", "Prepare test cases", "Run tests and record defects", "Retest fixes", "Share final test summary"],tools:"Manual testing on browsers and devices; browser developer tools; issue tracking sheet or tracker.",bx:"Automated test suites, performance and load testing, security testing, large numbers of devices and fixing issues outside the agreed scope. Confirm these before work starts.",time:"Confirmed after the application size and test scope are agreed.",sum:"Test plan → Testing → Bug report → Fix → Retest → Test summary"},
-{no:40,ic:0,n:"Website Maintenance & Support",p:1999,d:"Ongoing website care through agreed content updates, routine checks, backups, minor fixes and technical assistance.",cb:["Content and minor website updates", "Routine checks and backup review", "Basic form, link and page testing"],ov:"Website maintenance and support covers agreed content updates, routine checks, backups, minor fixes and technical assistance.",req:["Website address and access details", "Maintenance tasks required", "Update frequency", "Hosting and backup arrangements", "Contact person for requests"],w:["Content and minor website updates", "Routine site checks", "Backup review", "Basic form, link and page testing", "Minor fixes within the agreed scope", "Monthly activity summary"],f:["Client Request::Update or issue", "Maintenance Team::Review and plan", "Website::Changes and fixes", "Check and Report::Testing and summary"],a:"Requests are logged, reviewed and applied to the website. After each change the pages, links and forms are checked, and a summary of the work is shared.",roles:"Client and Maintenance Support",flow:["Share website access and maintenance needs", "Agree tasks, schedule and price", "Set up checks and backups", "Apply updates and fixes", "Test pages, links and forms", "Share maintenance summary"],tools:"The website's existing platform and hosting panel; backup tools; browser testing.",bx:"Major redesigns, new features, hosting and domain renewals, premium plugins, emergency 24/7 support and security clean-up of hacked sites. Confirm these before work starts.",time:"Confirmed after the website size, update frequency and support hours are agreed.",sum:"Request → Review → Update → Test → Backup → Summary"}];
-const CATS=[
-{id:'sw',name:'Software Projects',time:'Confirmed after the scope is agreed',items:[...SW.map((s,i)=>({no:i+1,ic:i,n:s[0],p:s[1],d:s[2],w:s[3].split(';'),f:s[4].split('|'),a:s[5],b:s[6]})),...SW2,...SW3]},
-{id:'cv',name:'Canva Designs',time:'Confirmed with your brief',items:[...CV.map((s,i)=>({no:i+1,n:s[0],p:s[1],d:s[2],img:A.canva[i],imgs:XI[i+1]})),...CV2.map((s,i)=>({...s,img:A.canva[30+i],imgs:XI[s.no]}))]}];
-const INFO={
-sw:{req:['Your business or personal details and content','Logo, images and brand colours','The pages or features you want','Domain and hosting preference'],flow:['Share requirements','Agree scope and price','Design the layout','Build and test on mobile and desktop','Review, revise and deliver'],tools:'Web technologies suited to the scope (front end and hosting, plus backend and database only where the architecture above lists them)'},
-cv:{req:['Text, logo and photos for the design','Size or platform (print or social)','Colours, style and references you like'],flow:['Share your brief','Agree the price','First design draft','Revisions','Final files delivered'],tools:'Canva'}};
-/* ===== HELPERS ===== */
-const ICONS=["<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M9 21V9\"/>", "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20\"/>", "<path d=\"M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5\"/>", "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3\"/>", "<path d=\"M5 3v8a2 2 0 0 0 2 2v8M9 3v8M7 3v8M17 21V3c-2 1-4 4-4 8h4\"/>", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "<path d=\"M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7z\"/>", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4\"/>", "<circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/><path d=\"M2 3h3l3 12h11l2-8H6\"/>", "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20M6 15h4\"/>", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/>", "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M11 18h2\"/>", "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z\"/>", "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M17.5 6.5h.01\"/>", "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-10 6L2 7\"/>", "<path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>"];
-const ico=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i]}</svg>`;
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rs=n=>'₹'+n.toLocaleString('en-IN');
-const dlg=$('#dlg');
-function open(title,html){$('#dt').textContent=title;$('#dbd').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-$('#dx').onclick=()=>dlg.close();
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-/* ===== INTRO ===== */
-const iv=$('#iv'),intro=$('#intro');
-let ended=false;
-function endIntro(){if(ended)return;ended=true;iv.pause();intro.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>intro.remove(),800)}
-iv.src=innerHeight>innerWidth?A.videoP:A.videoL;
-iv.addEventListener('ended',endIntro);iv.addEventListener('error',endIntro);
-$('#skip').onclick=endIntro;
-iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>setTimeout(endIntro,1500))});
-setTimeout(endIntro,16000);
-/* ===== THEME ===== */
-const root=document.documentElement;
-try{const t=localStorage.getItem('apx-theme');if(t)root.dataset.theme=t}catch(e){}
-$('#th').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('apx-theme',t)}catch(e){}};
-/* ===== NAV ===== */
-$('#nl').src=A.logo;$('#hl').src=A.logo;
-const bg=$('#burger'),mm=$('#mm');
-bg.onclick=()=>{const o=mm.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
-$$('#mm a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');bg.setAttribute('aria-expanded',false)}));
-const secs=['home','about','service','highlights','contact'];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a[href^="#"]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(i=>spy.observe($('#'+i)));
-/* ===== OFFICIALS ===== */
-const offCard=(o,i)=>`<figure class="off"><img src="${A.off[i]}" alt="${esc(o.name)}" width="560" height="700" loading="lazy"><figcaption><b>${esc(o.name)}</b><small>${esc(o.role)}</small></figcaption></figure>`;
-$('#offs').innerHTML=['m','f'].map(g=>`<div class="offrow">${OFFICIALS.map((o,i)=>o.g===g?offCard(o,i):'').join('')}</div>`).join('');
-/* ===== SERVICES ===== */
-let cur='sw';
-$('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" data-c="${c.id}" aria-selected="${c.id===cur}">${c.name}<small>${c.items.length}</small></button>`).join('');
-function thumb(it,i){return it.img?`<img src="${it.img}" alt="${esc(it.n)}" loading="lazy">`:`<div class="sw">${it.ic!=null?ico(it.ic):'&lt;/&gt;'}</div>`}
-function renderSv(){const c=CATS.find(x=>x.id===cur);
-$('#sv').innerHTML=c.items.map((it,i)=>{const pr=`<div class="pr"><div><small>Starting at</small><b>${rs(it.p)}</b></div><button data-i="${i}">Project Details</button></div>`;
-return c.id==='sw'?`<article class="pc sc"><div class="ic">${ico(it.ic)}</div><h3><span class="no">${it.no}.</span> ${esc(it.n)}</h3><p>${esc(it.d)}</p><ul>${(it.cb||it.w).slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${pr}</article>`:`<article class="pc"><div class="th">${thumb(it)}</div><div class="pb"><h3><span class="no">${it.no}.</span> ${esc(it.n)}</h3><p>${esc(it.d)}</p>${pr}</div></article>`}).join('');
-$$('#sv button').forEach(b=>b.onclick=()=>detail(c,c.items[+b.dataset.i]))}
-$$('#tabs .tab').forEach(t=>t.onclick=()=>{cur=t.dataset.c;$$('#tabs .tab').forEach(x=>x.setAttribute('aria-selected',x===t));renderSv()});
-const li=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
-function detail(c,it){const n=INFO[c.id];
-const fn=x=>{const p=String(x).split('::');return `<span>${esc(p[0])}${p[1]?`<small>${esc(p[1])}</small>`:''}</span>`};
-const arch=it.f?`<div class="flow">${it.f.map(fn).join('<i>→</i>')}</div><p>${esc(it.a)}</p>${it.roles?`<p><b>Typical user roles:</b> ${esc(it.roles)}</p>`:''}`:`<div class="flow">${['Your brief','APEXORA.TECH team','Canva','Delivery'].map(x=>`<span>${x}</span>`).join('<i>→</i>')}</div>`;
-open(it.no+'. '+it.n,`${it.ic!=null?`<div class="ic" style="margin-bottom:16px">${ico(it.ic)}</div>`:''}<div class="meta"><div><small>Starting price</small><b>${rs(it.p)}</b></div><div><small>Service No.</small><b style="font-size:16px">${it.no}</b></div><div><small>Category</small><b style="font-size:16px">${c.name}</b></div></div>
-${it.img?`<div class="bigs">${[it.img,...(it.imgs||[])].map(s=>`<img class="big" src="${s}" alt="${esc(it.n)}">`).join('')}</div>`:''}
-<h4>Project Overview</h4><p>${esc(it.ov||it.d)}</p>
-<h4>Project Requirements</h4>${li(it.req||n.req)}
-<h4>Working Architecture</h4>${arch}
-<h4>Step-by-Step Workflow</h4><ol>${(it.flow||n.flow).map(x=>`<li>${x}</li>`).join('')}</ol>
-<h4>Technologies or Tools Used</h4><p>${esc(it.tools||n.tools)}</p>
-<h4>Deliverables</h4>${li(it.w||['Finished '+it.n.toLowerCase()+' as agreed','Final files or product delivered to you'])}
-${it.bx?`<h4>Confirm Separately</h4><p>${esc(it.bx)}</p>`:it.b?`<h4>Confirm Separately</h4><p>${esc(it.b)}. Add these to the scope before work starts.</p>`:''}
-<h4>Estimated Completion Time</h4><p>${it.time?esc(it.time):c.time+'.'}</p>${it.sum?`<h4>${c.id==='sw'?'Workflow Summary':'Design Workflow Summary'}</h4><div class="flow">${it.sum.split(' → ').map(x=>`<span>${esc(x)}</span>`).join('<i>→</i>')}</div>`:''}
-<p style="margin-top:24px"><a class="btn" href="#" data-enq>Start Project</a></p>`);bindEnq($('#dbd'))}
-renderSv();
-/* ===== HIGHLIGHTS ===== */
-$('#stats').innerHTML=[['sw','Total Software Projects'],['cv','Total Canva Designs']].map(s=>`<div class="card st"><b data-n="${STATS[s[0]]}">0</b><span>${s[1]}</span></div>`).join('');
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.n;let t0;const f=t=>{t0??=t;const p=Math.min((t-t0)/1100,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));
-$$('#stats b').forEach(b=>co.observe(b));
-const GAL=[
-{n:"Axiom Publication website",c:'sw',cn:'Software Projects',d:'Live software project. Opens in a new tab.',u:"https://axiompublication.github.io/website/",ic:3,img:'assets/gallery/axiom.jpg'},
-{n:"Svarsh Technology website",c:'sw',cn:'Software Projects',d:'Live software project. Opens in a new tab.',u:"http://svarsh-technology.netlify.app/",ic:3,img:'assets/gallery/svarsh.jpg'},
-{n:"Savarsh Technologies e-commerce",c:'sw',cn:'Software Projects',d:'Live software project. Opens in a new tab.',u:"https://savarshtechnologies.github.io/e-commerce-/",ic:8,img:'assets/gallery/svarsh-shop.jpg'},
-{n:"VoxApp AI",c:'sw',cn:'Software Projects',d:'Live software project. Opens in a new tab.',u:"https://hackathonvoxai.lovable.app",ic:3,img:'assets/gallery/voxapp.jpg'},
-{n:"AI-Powered Emergency Response",c:'sw',cn:'Software Projects',d:'Live software project. Opens in a new tab.',u:"https://emergencyai-nowtt62.public.builtwithrocket.new",ic:3,img:'assets/gallery/emergency.jpg'}];
-let gf='all';
-$('#gf').innerHTML=[['all','All'],...CATS.filter(c=>GAL.some(g=>g.c===c.id)).map(c=>[c.id,c.name])].map(x=>`<button class="tab" data-f="${x[0]}" aria-pressed="${x[0]==='all'}">${x[1]}</button>`).join('');
-function renderG(){$('#gal').innerHTML=GAL.filter(g=>gf==='all'||g.c===gf).map(g=>{const k=GAL.indexOf(g);const tg=g.u?`a href="${g.u}" target="_blank" rel="noopener"`:`button data-k="${k}"`,ct=g.u?'a':'button';return `<${tg} class="gi" aria-label="${g.u?'Open':'Preview'} ${esc(g.n)}"><div class="th">${thumb(g)}</div><div>${esc(g.n)}<small>${g.u?'Software Projects · opens in a new tab':g.cn}</small></div></${ct}>`}).join('');
-$$('#gal button.gi').forEach(b=>b.onclick=()=>{const g=GAL[+b.dataset.k];open(g.n,`${g.img?`<img class="big" src="${g.img}" alt="${esc(g.n)}">`:''}<h4>${g.cn}</h4><p>${esc(g.d)}</p>`)})}
-$$('#gf .tab').forEach(t=>t.onclick=()=>{gf=t.dataset.f;$$('#gf .tab').forEach(x=>{x.setAttribute('aria-pressed',x===t);x.setAttribute('aria-selected',x===t)});renderG()});
-$('#gf .tab').setAttribute('aria-selected',true);renderG();
-/* ===== REVIEWS ===== */
-const RK='apx-reviews';
-let saved=[];try{saved=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
-const rvCard=r=>`<div class="card rvc"><div class="stars" aria-label="${r.stars} out of 5">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><b>${esc(r.name)}</b>${r.email?`<small class="rem">${esc(r.email)}</small>`:''}</div>`;
-function renderRv(){const all=[...saved.slice().reverse(),...REVIEWS];$('#rv').innerHTML=all.length?all.map(rvCard).join(''):'<div class="empty" style="grid-column:1/-1">No reviews yet. Be the first to share your experience.</div>'}
-renderRv();
-$('#rf').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),m=$('#rm'),st=+(f.stars.value||0);
-if(v('name').length<2)return m.textContent='Enter your name.',f.name.focus();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return m.textContent='Enter a valid email address.',f.email.focus();
-if(!st)return m.textContent='Choose a star rating.';
-if(v('text').length<5)return m.textContent='Write at least 5 characters.',f.text.focus();
-saved.push({name:v('name').slice(0,60),email:v('email').slice(0,100),stars:st,text:v('text').slice(0,500)});
-try{localStorage.setItem(RK,JSON.stringify(saved))}catch(e){}
-f.reset();m.textContent='Thank you! Your review has been added.';renderRv()};
-/* ===== CONTACT ===== */
-const C=CONFIG,na='<span class="na">Not added yet</span>';
-$('#cg').innerHTML=`<div class="card"><div class="ic">${ico(12)}</div><h3>Contact Number</h3>${C.phones.map(p=>`<a href="tel:+91${p.replace(/\D/g,'')}" style="display:block">${esc(p)}</a>`).join('')}</div>
-<div class="card"><div class="ic">${ico(13)}</div><h3>Instagram</h3>${C.instagram?`<a href="https://instagram.com/${esc(C.instagram.replace('@',''))}" target="_blank" rel="noopener">@${esc(C.instagram.replace('@',''))}</a>`:na}</div>
-<div class="card"><div class="ic">${ico(14)}</div><h3>Email</h3>${C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:na}</div>
-<div class="card"><div class="ic">${ico(15)}</div><h3>Location</h3>${C.location?(C.mapUrl?`<a href="${esc(C.mapUrl)}" target="_blank" rel="noopener">${esc(C.location)}</a>`:`<span>${esc(C.location)}</span>`):na}</div>`;
-/* ===== ENQUIRY FORM ===== */
-function enquiry(){open('Start your project',`<form id="ef" novalidate>
-<label>Customer Name<input name="name" autocomplete="name" required><span class="err"></span></label>
-<label>Email Address<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
-<label>Phone Number<input name="phone" type="tel" autocomplete="tel" required><span class="err"></span></label>
-<label>Service Required<select name="service" required><option value="">Select a service</option><option>Software Projects</option><option>Canva Designs</option></select><span class="err"></span></label>
-<label>Project Description<textarea name="desc" rows="4" required></textarea><span class="err"></span></label>
-<button class="btn" type="submit">Submit</button><div id="fm" role="status"></div></form>`);
-$('#ef').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),R={name:v('name').length>=2,email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')),phone:/^\+?[\d\s-]{7,16}$/.test(v('phone')),service:!!v('service'),desc:v('desc').length>=10};
-const M={name:'Enter your full name.',email:'Enter a valid email address.',phone:'Enter a valid phone number.',service:'Choose a service.',desc:'Describe your project in at least 10 characters.'};
-let ok=true;for(const k in R){f[k].nextElementSibling.textContent=R[k]?'':M[k];if(!R[k]&&ok){f[k].focus();ok=false}}
-if(!ok)return;const fm=$('#fm');
-if(!C.email){fm.style.color='var(--ac2)';fm.textContent='Enquiries can’t be sent yet because the company email isn’t set up. Please contact us directly.';return}
-const btn=f.querySelector('button[type=submit]');if(btn.disabled)return;
-if(typeof emailjs==='undefined'||!EMAILJS.publicKey){fm.style.color='var(--ac2)';fm.textContent=`Email sending isn't configured yet. Please email us at ${C.email}.`;return}
-const params={customer_name:v('name'),customer_email:v('email'),customer_phone:v('phone'),service_required:v('service'),project_description:v('desc')};
-btn.disabled=true;const orig=btn.innerHTML;btn.innerHTML='<span class="ef-spin"></span> Sending…';fm.style.color='';fm.textContent='';
-Promise.all([emailjs.send(EMAILJS.service,EMAILJS.companyTpl,params),emailjs.send(EMAILJS.service,EMAILJS.customerTpl,params)]).then(()=>{fm.style.color='';fm.textContent=`Thank you, ${params.customer_name}! We've received your project inquiry, and a confirmation email is on its way to ${params.customer_email}. We'll get back to you soon.`;f.reset()}).catch(err=>{console.error('EmailJS send failed:',err);fm.style.color='var(--ac2)';fm.textContent=`Sorry, we couldn't send your enquiry right now. Please try again or email us at ${C.email}.`}).finally(()=>{btn.disabled=false;btn.innerHTML=orig})}}
-function bindEnq(r=document){$$('[data-enq]',r).forEach(a=>a.onclick=e=>{e.preventDefault();mm.classList.remove('open');enquiry()})}
-bindEnq();
-$('#fl').src=A.logo;$('#yr').textContent=new Date().getFullYear();
-const ph=CONFIG.phones.map(p=>`<a href="tel:+91${p.replace(/\D/g,'')}">${esc(p)}</a>`).join('');
-$('#fc').insertAdjacentHTML('beforeend',ph+`<a href="mailto:${CONFIG.email}">${CONFIG.email}</a><a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">@${CONFIG.instagram}</a><a href="${CONFIG.mapUrl}" target="_blank" rel="noopener">${CONFIG.location}</a>`);
-const pg=$('#pg'),nv=$('nav');
-addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(scrollY/(h.scrollHeight-innerHeight)*100||0)+'%';nv.classList.toggle('stuck',scrollY>10)},{passive:true});
+/* ===== APEXORA.TECH 3D SCROLL APPLICATION ===== */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rs = n => '₹' + Number(n).toLocaleString('en-IN');
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = matchMedia('(hover: none)').matches;
 
-/* ===== ZENVIX (business associate) ===== */
-const ZX={logo:'assets/zenvix/zenvix-logo.jpg',desc:'Premium personalized gifts, creative resin products, photo frames and customized design solutions.',
-about:'ZENVIX offers premium, creative solutions including personalized gifts, custom resin products, photo frames, and digital design services. We focus on quality, creativity, and personalization to make every product and experience special.',
-phones:['8056187258','6383358307'],instagram:'zenvix_360',email:'mahaofficial1107@gmail.com',location:'Chennai, Tamil Nadu, India',
-gallery:[
-{src:'assets/zenvix/gallery/gallery-01.jpg',title:'Laser engraved moon keychain'},
-{src:'assets/zenvix/gallery/gallery-02.jpg',title:'Laser engraved bear keychain'},
-{src:'assets/zenvix/gallery/gallery-03.jpg',title:'Laser engraved photo keychain'},
-{src:'assets/zenvix/gallery/gallery-04.jpg',title:'Acrylic letter keychains'},
-{src:'assets/zenvix/gallery/gallery-05.jpg',title:'3D printed name heart keychain'},
-{src:'assets/zenvix/gallery/gallery-06.jpg',title:'3D printed bike keychain with number plate'},
-{src:'assets/zenvix/gallery/gallery-07.jpg',title:'3D printed deity statue'},
-{src:'assets/zenvix/gallery/gallery-08.jpg',title:'3D printed deity statue with arch'},
-{src:'assets/zenvix/gallery/gallery-09.jpg',title:'3D printed temple gopuram'}]};
-const zlogo=c=>ZX.logo?`<img class="${c}" src="${ZX.logo}" alt="ZENVIX logo">`:`<div class="${c} zph" role="img" aria-label="ZENVIX logo placeholder"><span>LOGO</span></div>`;
-$('#zcl').innerHTML=zlogo('zlg');
-const zi=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const ZSV=[['Personalised Gifts','<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'],
-['Photo Frames and Memory Products','<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>'],
-['Resin Frames and Products','<path d="M12 2.7s7 7.2 7 11.3a7 7 0 0 1-14 0c0-4.1 7-11.3 7-11.3z"/>'],
-['Gift Hampers and Bouquets','<path d="m5 11 4-7M19 11l-4-7M2 11h20l-2 9H4l-2-9zM9 15v2M15 15v2M12 15v2"/>'],
-['Printing and Engraving Products','<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'],
-['Digital Creative Services','<path d="m12 19 7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>'],
-['Customized 3D Products','<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/>'],
-['Customized Laser Products','<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>']];
-/* photos for each service, same order as ZSV. First photo = card image; extra photos open in the viewer. */
-const ZP=[
-[{src:'assets/zenvix/gifts.jpg',title:'Personalised Gifts'}],
-[{src:'assets/zenvix/frames.jpg',title:'Photo Frames and Memory Products'}],
-[{src:'assets/zenvix/resin.jpg',title:'Resin Frames and Products'}],
-[{src:'assets/zenvix/hampers.jpg',title:'Gift Hampers and Bouquets'}],
-[{src:'assets/zenvix/engraving.jpg',title:'Printing and Engraving Products'}],
-[{src:'assets/zenvix/digital.jpg',title:'Digital Creative Services'}],
-[{src:'assets/zenvix/3d.jpg',title:'Customized 3D Products'},{src:'assets/zenvix/name-heart.jpg',title:'3D printed name keychain'},{src:'assets/zenvix/bike-plate.jpg',title:'3D printed bike keychain with number plate'},{src:'assets/zenvix/ayyappan.jpg',title:'3D printed deity statue'},{src:'assets/zenvix/perumal.jpg',title:'3D printed deity statue with arch'},{src:'assets/zenvix/gopuram.jpg',title:'3D printed temple gopuram'}],
-[{src:'assets/zenvix/laser.jpg',title:'Customized Laser Products'},{src:'assets/zenvix/moon-keychain.jpg',title:'Laser engraved wooden keychain'},{src:'assets/zenvix/bear-keychain.jpg',title:'Laser engraved wooden keychain'},{src:'assets/zenvix/photo-keychain.jpg',title:'Laser engraved photo keychain'},{src:'assets/zenvix/letter-keychains.jpg',title:'Laser cut acrylic letter keychains'}]];
-const zg=ZX.gallery.length?ZX.gallery.map((g,i)=>`<button class="zgi" data-i="${i}" aria-label="Preview ${esc(g.title)}"><div class="im"><img src="${g.src}" alt="${esc(g.title)}" loading="lazy"></div><p>${esc(g.title)}</p></button>`).join(''):[1,2,3].map(()=>`<div class="zgi ph">Photo and title<br>coming soon</div>`).join('');
-const RA=[['Robotic Arm Driving','driving'],['Portrait Drawing','portrait'],['Family Drawing','family'],['Cartoon Drawing','cartoon'],['Name & Quote Art','name-quote'],['Mandala & Pattern Art','mandala']].map(x=>({title:x[0],src:'assets/zenvix/robotic-'+x[1]+'.jpg'}));
-const RAI='<path d="M3 21h8M7 21v-3"/><circle cx="7" cy="16" r="2"/><path d="m8.4 14.6 5.2-6.2"/><circle cx="14.5" cy="7.3" r="1.8"/><path d="M16 6.2 19 4M19 4v6M19 10l-1.5 3M19 10l1.5 3"/>';
-const hd=t=>`<div class="zhd"><h2>${t}</h2><span class="zrule"></span></div>`;
-const zph=ZX.phones.map(p=>`<a href="tel:+91${p}">${p}</a>`).join(' <span class="s">/</span> ');
-const zx=$('#zx');
-zx.innerHTML=`<div class="zt"><a class="zback" href="#home">← Back to Home</a><span class="zbrand">ZENVIX</span></div>
-<header class="zh"><div class="zw">${zlogo('zlogo')}<h1 class="zn">ZENVIX</h1><p class="zsub">Business Associate of APEXORA.TECH</p></div></header>
-<div class="zs zr"><div class="zw">${hd('ABOUT ZENVIX')}<p class="zabout">${ZX.about}</p></div></div>
-<div class="zs zr"><div class="zw">${hd('OUR SERVICES')}<div class="zgrid">${ZSV.map((s,i)=>{const p=ZP[i];return `<button class="zc zsv" data-s="${i}" aria-label="View photos of ${esc(s[0])}"><div class="zim"><img src="${p[0].src}" alt="${esc(p[0].title)}" loading="lazy"></div><div class="zcb"><div class="zic">${zi(s[1])}</div><div><h3>${s[0]}</h3><span class="zmore">${p.length>1?p.length+' photos':'View photo'}</span></div></div></button>`}).join('')}</div></div></div>
-<div class="zs zr"><div class="zw">${hd('ROBOTIC ARM')}<div class="zgrid">${RA.map((r,i)=>`<button class="zc zsv zra" data-r="${i}" aria-label="View ${esc(r.title)}"><div class="zim"><img src="${r.src}" alt="${esc(r.title)}" loading="lazy"></div><div class="zcb"><div class="zic">${zi(RAI)}</div><div><h3>${esc(r.title)}</h3><span class="zmore">View photo</span></div></div></button>`).join('')}</div></div></div>
-<div class="zs zr"><div class="zw">${hd('OUR GALLERY')}<div class="zg">${zg}</div>${ZX.gallery.length?'':'<p class="znote">Product photographs will appear here.</p>'}</div></div>
-<div class="zs zr"><div class="zw">${hd('GET IN TOUCH')}<div class="zcg">
-<div class="zc"><div class="zic">${ico(12)}</div><h3>Phone</h3>${zph}</div>
-<div class="zc"><div class="zic">${ico(13)}</div><h3>Instagram</h3><a href="https://instagram.com/${ZX.instagram}" target="_blank" rel="noopener">@${ZX.instagram}</a></div>
-<div class="zc"><div class="zic">${ico(14)}</div><h3>Email</h3><a href="mailto:${ZX.email}">${ZX.email}</a></div>
-<div class="zc"><div class="zic">${ico(15)}</div><h3>Location</h3><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ZX.location)}" target="_blank" rel="noopener">${ZX.location}</a></div></div></div></div>
-<footer class="zf" style="background:none"><a class="zback" href="#home">← Back to Home</a><div>ZENVIX · Business Associate of APEXORA.TECH</div></footer>`;
-const zxl=document.createElement('dialog');zxl.id='zxl';zxl.innerHTML='<button class="zxc" aria-label="Close">×</button><button class="zxn zxp" aria-label="Previous photo">‹</button><button class="zxn zxx" aria-label="Next photo">›</button><img alt=""><p></p>';document.body.append(zxl);
-let zl=[],zk=0;
-function zshow(){const g=zl[zk];zxl.querySelector('img').src=g.src;zxl.querySelector('img').alt=g.title;zxl.querySelector('p').textContent=g.title+(zl.length>1?' ('+(zk+1)+'/'+zl.length+')':'');$$('.zxn',zxl).forEach(b=>b.hidden=zl.length<2)}
-function zopen(list,i=0){zl=list;zk=i;zshow();zxl.showModal()}
-const zstep=d=>{zk=(zk+d+zl.length)%zl.length;zshow()};
-zxl.querySelector('.zxc').onclick=()=>zxl.close();zxl.querySelector('.zxp').onclick=()=>zstep(-1);zxl.querySelector('.zxx').onclick=()=>zstep(1);
-zxl.addEventListener('click',e=>{if(e.target===zxl)zxl.close()});
-zxl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zstep(-1);if(e.key==='ArrowRight')zstep(1)});
-$$('#zx .zsv[data-s]').forEach(b=>b.onclick=()=>zopen(ZP[+b.dataset.s]));
-$$('#zx .zra').forEach(b=>b.onclick=()=>zopen(RA,+b.dataset.r));
-$$('#zx .zgi[data-i]').forEach(b=>b.onclick=()=>zopen(ZX.gallery,+b.dataset.i));
-const zio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');zio.unobserve(e.target)}}),{root:zx,threshold:.1});
-$$('#zx .zr').forEach(x=>zio.observe(x));
-const T0=document.title;
-function route(){const on=location.hash==='#zenvix';zx.hidden=!on;document.body.classList.toggle('zxo',on);document.title=on?'ZENVIX – Business Associate of APEXORA.TECH':T0;if(on){zx.scrollTop=0;zx.focus({preventScroll:true})}}
-addEventListener('hashchange',route);route();
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!zx.hidden&&!zxl.open&&!dlg.open)location.hash='#home'});
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  /* ===== 0. LOADING EVENT ("A" EMBLEM PRELOADER) ===== */
+  function initLoader(anchorPromise) {
+    const loader = $('#pageLoader');
+    const bar = $('#loaderBarFill');
+    const pctEl = $('#loaderPct');
+    if (!loader) {
+      document.body.classList.remove('loading');
+      return;
+    }
+
+    const startTime = performance.now();
+    let pct = 12;
+    let dismissed = false;
+
+    const setProgress = val => {
+      pct = Math.max(pct, Math.min(100, Math.round(val)));
+      if (bar) bar.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `LOADING ${pct}%`;
+    };
+
+    const finish = () => {
+      if (dismissed) return;
+      dismissed = true;
+      setProgress(100);
+      setTimeout(() => {
+        loader.classList.add('done');
+        document.body.classList.remove('loading');
+        setTimeout(() => loader.remove(), 700);
+      }, 220);
+    };
+
+    const tickTimer = setInterval(() => {
+      if (pct < 88) setProgress(pct + 6);
+    }, 85);
+
+    const winReady = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise(res => addEventListener('load', res, { once: true }));
+
+    Promise.all([winReady, anchorPromise]).then(() => {
+      clearInterval(tickTimer);
+      const elapsed = performance.now() - startTime;
+      const wait = Math.max(0, 720 - elapsed);
+      setTimeout(finish, wait);
+    });
+
+    // Safety fallback so offline/slow assets never block the site
+    setTimeout(() => {
+      clearInterval(tickTimer);
+      finish();
+    }, 2400);
+  }
+
+  /* ===== 1. GLOBAL CLICK EVENT EFFECTS & RIPPLE BURSTS ===== */
+  function spawnClickBurst(x, y) {
+    const layer = $('#clickFxLayer');
+    if (!layer || prefersReduced) return;
+
+    const ripple = document.createElement('span');
+    ripple.className = 'click-ripple';
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    layer.appendChild(ripple);
+
+    for (let i = 0; i < 6; i++) {
+      const spark = document.createElement('span');
+      const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+      const dist = 24 + Math.random() * 22;
+      spark.className = i % 2 === 0 ? 'click-spark' : 'click-spark alt';
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      spark.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+      spark.style.setProperty('--dy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+      layer.appendChild(spark);
+    }
+  }
+
+  function initClickEvents() {
+    document.addEventListener('click', e => {
+      if (e.clientX || e.clientY) {
+        spawnClickBurst(e.clientX, e.clientY);
+      }
+
+      const targetEl = e.target && typeof e.target.closest === 'function' ? e.target : e.target?.parentElement;
+      if (!targetEl) return;
+
+      const copyBtn = targetEl.closest('[data-copy]');
+      if (copyBtn) {
+        const txt = copyBtn.dataset.copy;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => showToast(`Copied ${txt}`)).catch(() => showToast(txt));
+        } else {
+          showToast(txt);
+        }
+        return;
+      }
+
+      const selTrigger = targetEl.closest('[data-select-service]');
+      if (selTrigger) {
+        preselectContact(selTrigger.dataset.selectService);
+      }
+    });
+  }
+
+  /* ===== 2. PREMIUM ELEGANT AURORA + 3D BOKEH DEPTH BACKDROP (NO GRID LINES) ===== */
+  function initBg3d() {
+    const canvas = $('#bg3d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1;
+    let mx = 0, my = 0, tx = 0, ty = 0, scrollRatio = 0;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    addEventListener('resize', resize, { passive: true });
+
+    const count = prefersReduced ? 18 : 44;
+    const orbs = Array.from({ length: count }, (_, i) => ({
+      x: (Math.random() - 0.5) * 2.2,
+      y: (Math.random() - 0.5) * 1.9,
+      z: Math.random() * 1.45 + 0.2,
+      r: i % 6 === 0 ? Math.random() * 12 + 8 : Math.random() * 2.4 + 0.8,
+      soft: i % 6 === 0,
+      phase: Math.random() * Math.PI * 2,
+      c: i % 5 === 0 ? '244,63,94' : (i % 3 === 0 ? '56,189,248' : '226,232,240')
+    }));
+
+    if (!isTouch && !prefersReduced) {
+      addEventListener('pointermove', e => {
+        tx = (e.clientX / window.innerWidth - 0.5) * 0.22;
+        ty = (e.clientY / window.innerHeight - 0.5) * 0.16;
+      }, { passive: true });
+    }
+
+    let t = 0;
+    const draw = () => {
+      t += 0.008;
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+
+      const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      scrollRatio = window.scrollY / docH;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Volumetric drifting silk aurora glows (zero grid lines)
+      const auroras = [
+        {
+          cx: w * (0.28 + Math.sin(t * 0.55) * 0.12 - mx * 0.35),
+          cy: h * (0.26 + Math.cos(t * 0.42) * 0.08 - scrollRatio * 0.18 - my * 0.35),
+          rad: Math.max(w, h) * 0.58,
+          inner: 'rgba(14, 116, 144, 0.22)',
+          mid: 'rgba(34, 211, 238, 0.07)'
+        },
+        {
+          cx: w * (0.76 + Math.cos(t * 0.48) * 0.11 + mx * 0.3),
+          cy: h * (0.68 + Math.sin(t * 0.36) * 0.09 - scrollRatio * 0.12 + my * 0.25),
+          rad: Math.max(w, h) * 0.54,
+          inner: 'rgba(159, 18, 57, 0.17)',
+          mid: 'rgba(225, 29, 72, 0.05)'
+        },
+        {
+          cx: w * (0.52 + Math.sin(t * 0.32 + 1.4) * 0.14),
+          cy: h * (0.48 + Math.cos(t * 0.28) * 0.10),
+          rad: Math.max(w, h) * 0.64,
+          inner: 'rgba(30, 58, 138, 0.16)',
+          mid: 'rgba(56, 189, 248, 0.04)'
+        }
+      ];
+
+      for (const a of auroras) {
+        const g = ctx.createRadialGradient(a.cx, a.cy, 0, a.cx, a.cy, a.rad);
+        g.addColorStop(0, a.inner);
+        g.addColorStop(0.45, a.mid);
+        g.addColorStop(1, 'rgba(4, 6, 11, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Elegant floating 3D bokeh light spheres & fine stardust
+      const fov = Math.min(w, h) * 0.9;
+      for (const p of orbs) {
+        if (!prefersReduced) {
+          p.z -= 0.00085;
+          if (p.z <= 0.18) p.z = 1.65;
+        }
+        const driftX = Math.sin(t + p.phase) * 0.025;
+        const driftY = Math.cos(t * 0.8 + p.phase) * 0.02;
+        const px = (p.x + driftX - mx * 0.55) / p.z;
+        const py = (p.y + driftY - my * 0.55 - scrollRatio * 0.28) / p.z;
+        const sx = w * 0.5 + px * fov * 0.5;
+        const sy = h * 0.5 + py * fov * 0.5;
+        if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) continue;
+
+        const alpha = clamp((1.65 - p.z) * (p.soft ? 0.16 : 0.45), 0.04, p.soft ? 0.22 : 0.62);
+        const size = p.r / p.z;
+
+        if (p.soft) {
+          const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, size * 2.6);
+          halo.addColorStop(0, `rgba(${p.c},${alpha.toFixed(2)})`);
+          halo.addColorStop(0.5, `rgba(${p.c},${(alpha * 0.35).toFixed(2)})`);
+          halo.addColorStop(1, `rgba(${p.c},0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(sx, sy, size * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${p.c},${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.min(size, 2.8), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!prefersReduced) requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  /* ===== 3. NAVIGATION, SCROLL PROGRESS & REVEAL OBSERVER ===== */
+  function initNav() {
+    const nav = $('#topNav');
+    const rail = $('#scroll-progress');
+    const burger = $('#burger');
+    const mm = $('#mobileMenu');
+    const links = $$('.nav-link');
+    const mLinks = $$('.mobile-menu a[data-sec]');
+    const sections = ['services', 'pricing', 'team', 'contact'].map(id => $('#' + id)).filter(Boolean);
+
+    burger.addEventListener('click', () => {
+      const open = mm.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    $$('.mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => {
+        mm.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      rail.style.width = `${clamp((y / docH) * 100, 0, 100).toFixed(2)}%`;
+      nav.classList.toggle('scrolled', y > 24);
+
+      let current = sections[0]?.id || 'services';
+      const probe = y + innerHeight * 0.34;
+      for (const sec of sections) {
+        if (sec.offsetTop <= probe) current = sec.id;
+      }
+      links.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+      mLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+    };
+
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initReveals() {
+    const els = $$('.reveal-3d');
+    if (!('IntersectionObserver' in window) || prefersReduced) {
+      els.forEach(el => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  }
+
+  function bind3DTilt(selector = '.card-3d, .team-card') {
+    if (isTouch || prefersReduced) return;
+    $$(selector).forEach(card => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = '1';
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        const ry = (x - 0.5) * 9;
+        const rx = (0.5 - y) * 9;
+        card.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      });
+    });
+  }
+
+  /* ===== 4. FULL-SCREEN 3D SCROLL VIDEO THEATER (NO SIDE CARD) ===== */
+  const VIDEO_STAGES = [
+    { range: [0, 0.14], chapter: -1, tag: '00 // TECH SOLUTIONS' },
+    { range: [0.14, 0.33], chapter: 0, tag: '01 // WEB DEVELOPMENT' },
+    { range: [0.33, 0.49], chapter: 1, tag: '02 // MOBILE APP DEV' },
+    { range: [0.49, 0.67], chapter: 2, tag: '03 // APK PACKAGING & DEPLOYMENT' },
+    { range: [0.67, 0.84], chapter: 3, tag: '04 // GAME DEVELOPMENT' },
+    { range: [0.84, 1.01], chapter: 4, tag: '05 // COMPLETE DEV SOLUTIONS' }
+  ];
+
+  function initScrollTheater() {
+    const theater = $('#videoStage');
+    const viewport3d = $('#viewport3d');
+    const canvas = $('#videoCanvas');
+    const heroOverlay = $('#heroOverlay');
+    const startTourBtn = $('#startScrollTourBtn');
+    const progressFill = $('#videoProgressFill');
+    const hudStageTag = $('#hudStageTag');
+    const hudTime = $('#hudTimecode');
+    const chapterPills = $$('.chapter-pill');
+
+    if (!theater || !canvas) return Promise.resolve();
+    const ctx = canvas.getContext('2d');
+    const TOTAL_FRAMES = 360;
+    const DURATION = 15.0;
+    const frames = new Array(TOTAL_FRAMES);
+    const loaded = new Array(TOTAL_FRAMES).fill(false);
+
+    let targetFrame = 0;
+    let currentFrame = 0;
+    let lastDrawn = -1;
+    let activeStageIdx = -1;
+    let chapterJumpUntil = 0;
+
+    const frameUrl = idx => `assets/frames/frame_${String(idx + 1).padStart(3, '0')}.webp`;
+
+    const drawNearest = idx => {
+      let best = -1;
+      if (loaded[idx]) {
+        best = idx;
+      } else {
+        for (let d = 1; d < TOTAL_FRAMES; d++) {
+          if (idx - d >= 0 && loaded[idx - d]) { best = idx - d; break; }
+          if (idx + d < TOTAL_FRAMES && loaded[idx + d]) { best = idx + d; break; }
+        }
+      }
+      if (best !== -1 && best !== lastDrawn && frames[best]) {
+        ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height);
+        lastDrawn = best;
+      }
+    };
+
+    const loadFrame = idx => new Promise(resolve => {
+      if (frames[idx]) return resolve();
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        loaded[idx] = true;
+        if (lastDrawn === -1 || Math.abs(idx - Math.round(currentFrame)) <= 3) {
+          drawNearest(Math.round(currentFrame));
+        }
+        resolve();
+      };
+      img.onerror = () => resolve();
+      img.src = frameUrl(idx);
+      frames[idx] = img;
+    });
+
+    // Priority preload frame 0 + key anchor checkpoints, then stream remaining frames in gentle batches
+    const anchorIndices = [0];
+    for (let i = 30; i < TOTAL_FRAMES; i += 30) anchorIndices.push(i);
+    anchorIndices.push(TOTAL_FRAMES - 1);
+
+    const anchorPromise = Promise.all(anchorIndices.map(loadFrame)).then(() => {
+      let cursor = 0;
+      const batchSize = 24;
+      const pump = () => {
+        const end = Math.min(TOTAL_FRAMES, cursor + batchSize);
+        for (; cursor < end; cursor++) loadFrame(cursor);
+        if (cursor < TOTAL_FRAMES) setTimeout(pump, 40);
+      };
+      setTimeout(pump, 50);
+    });
+
+    const updateHUD = progress => {
+      let stageIdx = 0;
+      for (let i = 0; i < VIDEO_STAGES.length; i++) {
+        const [a, b] = VIDEO_STAGES[i].range;
+        if (progress >= a && progress < b) { stageIdx = i; break; }
+      }
+      if (progress >= 0.84) stageIdx = VIDEO_STAGES.length - 1;
+
+      const sec = clamp(progress * DURATION, 0, DURATION);
+      if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
+      if (hudTime) hudTime.textContent = `00:${sec.toFixed(1).padStart(4, '0')} / 00:15.0`;
+
+      // Smoothly dissolve opening hero overlay once scrolling begins
+      if (heroOverlay) {
+        const heroOp = clamp(1 - progress / 0.08, 0, 1);
+        const heroTy = clamp(progress / 0.08, 0, 1) * -36;
+        const heroSc = 1 - clamp(progress / 0.08, 0, 1) * 0.04;
+        heroOverlay.style.setProperty('--hero-op', heroOp.toFixed(3));
+        heroOverlay.style.setProperty('--hero-ty', `${heroTy.toFixed(1)}px`);
+        heroOverlay.style.setProperty('--hero-sc', heroSc.toFixed(3));
+        heroOverlay.classList.toggle('faded', heroOp <= 0.05);
+      }
+
+      if (stageIdx !== activeStageIdx) {
+        activeStageIdx = stageIdx;
+        const st = VIDEO_STAGES[stageIdx];
+        if (hudStageTag) hudStageTag.textContent = st.tag;
+        chapterPills.forEach(p => {
+          p.classList.toggle('active', Number(p.dataset.chapter) === st.chapter);
+        });
+      }
+    };
+
+    const getScrollProgress = () => {
+      const rect = theater.getBoundingClientRect();
+      const totalScroll = Math.max(1, theater.offsetHeight - innerHeight);
+      return clamp(-rect.top / totalScroll, 0, 1);
+    };
+
+    const tick = () => {
+      const progress = getScrollProgress();
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+      if (prefersReduced) {
+        currentFrame = targetFrame;
+      } else {
+        const diff = targetFrame - currentFrame;
+        let step = diff * 0.065;
+        // Cap max manual scroll step so details remain crisp & easy to read even on fast wheel flicks
+        if (performance.now() > chapterJumpUntil) {
+          step = clamp(step, -1.65, 1.65);
+        }
+        currentFrame += step;
+        if (Math.abs(targetFrame - currentFrame) < 0.04) currentFrame = targetFrame;
+      }
+
+      const norm = currentFrame / (TOTAL_FRAMES - 1);
+      drawNearest(Math.round(currentFrame));
+      updateHUD(norm);
+
+      if (!prefersReduced) {
+        const sc = 1 + Math.sin(norm * Math.PI) * 0.015;
+        canvas.style.setProperty('--stage-sc', sc.toFixed(4));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    const chapterTargets = [0.22, 0.40, 0.58, 0.75, 0.92];
+    const jumpToChapter = cIdx => {
+      chapterJumpUntil = performance.now() + 1400;
+      const ratio = chapterTargets[cIdx] ?? 0.22;
+      const totalScroll = Math.max(1, theater.offsetHeight - innerHeight);
+      const top = theater.getBoundingClientRect().top + window.scrollY + ratio * totalScroll;
+      window.scrollTo({ top, behavior: 'smooth' });
+    };
+
+    chapterPills.forEach(btn => {
+      btn.addEventListener('click', () => jumpToChapter(Number(btn.dataset.chapter)));
+    });
+
+    if (startTourBtn) {
+      startTourBtn.addEventListener('click', () => jumpToChapter(0));
+    }
+
+    // Click anywhere directly on full-screen stage cycles to next chapter
+    if (viewport3d) {
+      viewport3d.addEventListener('click', () => {
+        const currentChapter = VIDEO_STAGES[Math.max(0, activeStageIdx)]?.chapter ?? -1;
+        const nextChapter = currentChapter < 4 ? currentChapter + 1 : 0;
+        jumpToChapter(nextChapter);
+        const targetStage = VIDEO_STAGES.find(s => s.chapter === nextChapter);
+        if (targetStage) showToast(targetStage.tag);
+      });
+    }
+
+    return anchorPromise;
+  }
+
+  /* ===== 5. CORE VIDEO SERVICES GRID ===== */
+  const CORE_SERVICES = [
+    {
+      tag: '01 // WEB DEVELOPMENT',
+      title: 'Web Development',
+      img: 'assets/frames/frame_086.webp',
+      desc: 'High-converting landing pages, corporate sites, e-commerce stores, custom dashboards, and full-stack SaaS web applications built with modern architecture.',
+      chips: ['Landing Pages', 'Business & Institutional', 'E-Commerce', 'SaaS & Dashboards', 'API Integration'],
+      price: 'From ₹2,999',
+      select: 'Web Development'
+    },
+    {
+      tag: '02 // MOBILE APP DEV',
+      title: 'Mobile App Development',
+      img: 'assets/frames/frame_139.webp',
+      desc: 'Smooth, intuitive Android & iOS applications featuring modern UI components, secure user login, real-time APIs, and responsive cloud backends.',
+      chips: ['Android & iOS', 'React Native / Flutter', 'Secure Auth & DB', 'Push & Cloud Sync'],
+      price: 'From ₹14,999',
+      select: 'Mobile App Development'
+    },
+    {
+      tag: '03 // APK PACKAGING & DEPLOYMENT',
+      title: 'APK Packaging & Deployment',
+      img: 'assets/frames/frame_202.webp',
+      desc: 'Rapid Website-to-App engineering that wraps your live responsive platform in a native Android container with custom icon, splash screen, and tested APK delivery.',
+      chips: ['Website-to-App', 'Launcher Icon & Splash', 'Responsive WebView', 'Signed APK Build'],
+      price: 'From ₹4,999',
+      select: 'APK Packaging & Deployment'
+    },
+    {
+      tag: '04 // GAME DEVELOPMENT',
+      title: 'Game Development',
+      img: 'assets/frames/frame_254.webp',
+      desc: 'Full-scale interactive 2D, 3D, and WebGL games complete with character mechanics, custom worlds, game HUDs, minimaps, and multi-platform controller support.',
+      chips: ['2D & 3D Worlds', 'RPG / Arcade Mechanics', 'Interactive HUD & FX', 'WebGL / Mobile APK'],
+      price: 'From ₹9,999',
+      select: 'Game Development'
+    }
+  ];
+
+  function renderCoreServices() {
+    const el = $('#coreServicesContainer');
+    if (!el) return;
+    el.innerHTML = CORE_SERVICES.map(s => `
+      <article class="vservice-card card-3d reveal-3d">
+        <div class="vservice-media">
+          <span class="vservice-tag">${esc(s.tag)}</span>
+          <img src="${s.img}" alt="${esc(s.title)} showcase frame" loading="lazy">
+        </div>
+        <div class="vservice-body">
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.desc)}</p>
+          <div class="chip-list">
+            ${s.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}
+          </div>
+          <div class="vservice-foot">
+            <span>${esc(s.price)}</span>
+            <a class="btn btn-glass btn-sm" href="#pricing" data-select-service="${esc(s.select)}">View Price Details</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  /* ===== 6. SECTION 2: FEATURED PRICING + FULL CATALOG ===== */
+  const PRICING_PLANS = [
+    {
+      badge: 'WEB',
+      title: 'Web Development',
+      sub: 'Responsive websites, e-commerce & full-stack SaaS portals.',
+      price: 2999,
+      tiers: [
+        ['1-Page Landing Page', '₹2,999'],
+        ['Business Website (4–6 pages)', '₹6,999'],
+        ['E-Commerce Storefront', '₹15,999'],
+        ['Custom Web App / SaaS', '₹24,999']
+      ],
+      features: [
+        'Mobile, tablet & desktop responsive UI',
+        'Clean SEO structure & social metadata',
+        'Contact form or backend API integration',
+        'Deployment & handover documentation'
+      ],
+      service: 'Web Development',
+      featured: false
+    },
+    {
+      badge: 'MOST POPULAR',
+      title: 'Mobile App Dev',
+      sub: 'Dedicated mobile apps for Android & iOS with backend APIs.',
+      price: 14999,
+      tiers: [
+        ['Core Business Mobile App', '₹14,999'],
+        ['API & Cloud Database Sync', 'Included'],
+        ['Custom Auth & Dashboard', 'Scope-based']
+      ],
+      features: [
+        'Custom mobile screens & smooth navigation',
+        'Login, role access & REST API connection',
+        'Multi-device testing on target phones',
+        'Release APK / app build delivery'
+      ],
+      service: 'Mobile App Development',
+      featured: true
+    },
+    {
+      badge: 'FAST LAUNCH',
+      title: 'APK Packaging',
+      sub: 'Seamless Website-to-App conversion & Android deployment.',
+      price: 4999,
+      tiers: [
+        ['Website-to-App APK', '₹4,999'],
+        ['Custom Icon & Splash', 'Included'],
+        ['Android Device QA', 'Included']
+      ],
+      features: [
+        'Native Android WebView wrapper',
+        'Branded launcher icon & splash screen',
+        'Synced automatically with live website',
+        'Install-ready tested APK delivery'
+      ],
+      service: 'APK Packaging & Deployment',
+      featured: false
+    },
+    {
+      badge: 'IMMERSIVE 3D',
+      title: 'Game Development',
+      sub: 'Interactive 2D, 3D & WebGL games with rich worlds and HUDs.',
+      price: 9999,
+      tiers: [
+        ['2D / WebGL Interactive Game', '₹9,999'],
+        ['3D / Unity Mobile Game', '₹24,999'],
+        ['Full-Scale Custom / Multiplayer', '₹49,999+']
+      ],
+      features: [
+        'Custom characters, environments & physics',
+        'Health bars, minimaps & controller UI',
+        'Sound effects, particles & 60fps tuning',
+        'WebGL, Android APK or Desktop export'
+      ],
+      service: 'Game Development',
+      featured: false
+    }
+  ];
+
+  function renderPricing() {
+    const grid = $('#featuredPricingGrid');
+    if (!grid) return;
+    grid.innerHTML = PRICING_PLANS.map(p => `
+      <article class="price-card card-3d reveal-3d${p.featured ? ' featured' : ''}">
+        <span class="price-badge">${esc(p.badge)}</span>
+        <div>
+          <h3>${esc(p.title)}</h3>
+          <p class="price-sub">${esc(p.sub)}</p>
+        </div>
+        <div class="price-amount">
+          <small>Starting at</small>
+          <strong>${rs(p.price)}</strong>
+        </div>
+        <div class="price-tiers">
+          ${p.tiers.map(t => `<div class="tier-row"><span>${esc(t[0])}</span><b>${esc(t[1])}</b></div>`).join('')}
+        </div>
+        <ul class="price-features">
+          ${p.features.map(f => `<li>${esc(f)}</li>`).join('')}
+        </ul>
+        <a class="btn ${p.featured ? 'btn-primary' : 'btn-glass'}" href="#contact" data-select-service="${esc(p.service)}">
+          <span>Choose ${esc(p.title)}</span>
+        </a>
+      </article>
+    `).join('');
+  }
+
+  function initCatalog() {
+    const toggleBtn = $('#toggleCatalogBtn');
+    const body = $('#catalogBody');
+    const tabsEl = $('#catalogTabs');
+    const gridEl = $('#catalogGrid');
+    const searchEl = $('#catalogSearch');
+    const dlg = $('#detailDialog');
+
+    if (!toggleBtn || !body || typeof CATS === 'undefined') return;
+
+    let activeTab = 'sw';
+    let query = '';
+    const tabs = [
+      { id: 'sw', label: 'Software & Web Systems', count: CATS[0].items.length },
+      { id: 'cv', label: 'Canva Creative Designs', count: CATS[1].items.length },
+      { id: 'gal', label: 'Live Portfolio Builds', count: GAL.length }
+    ];
+
+    const renderTabs = () => {
+      tabsEl.innerHTML = tabs.map(t => `
+        <button class="tab" type="button" role="tab" data-tab="${t.id}" aria-selected="${t.id === activeTab}">
+          ${esc(t.label)}<small>${t.count}</small>
+        </button>
+      `).join('');
+      $$('.tab', tabsEl).forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderTabs();
+          renderGrid();
+        });
+      });
+    };
+
+    const openDetail = (cat, item) => {
+      const n = INFO[cat.id];
+      const fn = x => {
+        const p = String(x).split('::');
+        return `<span>${esc(p[0])}${p[1] ? `<small>${esc(p[1])}</small>` : ''}</span>`;
+      };
+      const arch = item.f
+        ? `<div class="flow">${item.f.map(fn).join('<i>→</i>')}</div><p>${esc(item.a)}</p>${item.roles ? `<p style="margin-top:8px"><b>Typical user roles:</b> ${esc(item.roles)}</p>` : ''}`
+        : `<div class="flow">${['Your brief', 'APEXORA.TECH team', 'Canva', 'Delivery'].map(x => `<span>${x}</span>`).join('<i>→</i>')}</div>`;
+
+      const li = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+
+      $('#dlgTitle').textContent = `${item.no}. ${item.n}`;
+      $('#dlgBody').innerHTML = `
+        <div class="dlg-meta">
+          <div><small>Starting price</small><b>${rs(item.p)}</b></div>
+          <div><small>Service No.</small><b>#${item.no}</b></div>
+          <div><small>Category</small><b>${esc(cat.name)}</b></div>
+        </div>
+        ${item.img ? `<div class="bigs">${[item.img, ...(item.imgs || [])].map(s => `<img src="${s}" alt="${esc(item.n)}">`).join('')}</div>` : ''}
+        <h4>Project Overview</h4><p>${esc(item.ov || item.d)}</p>
+        <h4>Project Requirements</h4>${li(item.req || n.req)}
+        <h4>Working Architecture</h4>${arch}
+        <h4>Step-by-Step Workflow</h4><ol>${(item.flow || n.flow).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <h4>Technologies or Tools Used</h4><p>${esc(item.tools || n.tools)}</p>
+        <h4>Deliverables</h4>${li(item.w || ['Finished ' + item.n.toLowerCase() + ' as agreed', 'Final files or product delivered to you'])}
+        ${item.bx ? `<h4>Confirm Separately</h4><p>${esc(item.bx)}</p>` : item.b ? `<h4>Confirm Separately</h4><p>${esc(item.b)}. Add these to the scope before work starts.</p>` : ''}
+        <h4>Estimated Completion Time</h4><p>${item.time ? esc(item.time) : esc(cat.time + '.')}</p>
+        <p style="margin-top:24px"><a class="btn btn-primary" href="#contact" id="dlgEnquireBtn">Start This Project</a></p>
+      `;
+
+      $('#dlgEnquireBtn').addEventListener('click', () => {
+        dlg.close();
+        preselectContact(cat.id === 'cv' ? 'Canva Designs' : 'Software Projects', `Interested in #${item.no} ${item.n} (Starting at ${rs(item.p)}).`);
+      });
+
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    };
+
+    const renderGrid = () => {
+      const q = query.trim().toLowerCase();
+      if (activeTab === 'gal') {
+        const list = GAL.filter(g => !q || g.n.toLowerCase().includes(q));
+        gridEl.innerHTML = list.map(g => `
+          <a class="cat-card card-3d" href="${g.u}" target="_blank" rel="noopener" style="text-decoration:none">
+            <div class="cat-thumb"><img src="${g.img}" alt="${esc(g.n)}" loading="lazy"></div>
+            <div class="cat-body">
+              <h4>${esc(g.n)}</h4>
+              <p>${esc(g.d)}</p>
+              <div class="cat-foot">
+                <div><small>Category</small><strong>Live Build</strong></div>
+                <span class="cat-btn">Visit ↗</span>
+              </div>
+            </div>
+          </a>
+        `).join('');
+        bind3DTilt('#catalogGrid .cat-card');
+        return;
+      }
+
+      const cat = CATS.find(c => c.id === activeTab);
+      const list = cat.items.filter(it => !q || it.n.toLowerCase().includes(q) || it.d.toLowerCase().includes(q));
+      if (!list.length) {
+        gridEl.innerHTML = `<p style="color:var(--tx2);grid-column:1/-1">No matching services found for "${esc(query)}".</p>`;
+        return;
+      }
+      gridEl.innerHTML = list.map(it => {
+        const idx = cat.items.indexOf(it);
+        return `
+          <article class="cat-card card-3d">
+            ${it.img ? `<div class="cat-thumb"><img src="${it.img}" alt="${esc(it.n)}" loading="lazy"></div>` : ''}
+            <div class="cat-body">
+              ${!it.img && it.ic != null ? `<div class="cat-icon">${ico(it.ic)}</div>` : ''}
+              <h4><span>#${it.no}</span> ${esc(it.n)}</h4>
+              <p>${esc(it.d)}</p>
+              <div class="cat-foot">
+                <div><small>Starting at</small><strong>${rs(it.p)}</strong></div>
+                <button class="cat-btn" type="button" data-idx="${idx}">Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      $$('.cat-btn[data-idx]', gridEl).forEach(btn => {
+        btn.addEventListener('click', () => openDetail(cat, cat.items[Number(btn.dataset.idx)]));
+      });
+      bind3DTilt('#catalogGrid .cat-card');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const open = body.hidden;
+      body.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.querySelector('span').textContent = open ? 'Hide Full Service Catalog' : 'Explore All 100+ Service Prices';
+      if (open && !tabsEl.innerHTML) {
+        renderTabs();
+        renderGrid();
+      }
+    });
+
+    searchEl.addEventListener('input', e => {
+      query = e.target.value;
+      renderGrid();
+    });
+
+    $('#dlgClose').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+
+  /* ===== 7. SECTION 3: EMPLOYEE DETAILS (EXACT UNCHANGED DATA) ===== */
+  function renderTeam() {
+    const container = $('#teamContainer');
+    const dlg = $('#detailDialog');
+    if (!container || typeof OFFICIALS === 'undefined') return;
+
+    const cardHTML = (o, i) => `
+      <figure class="team-card reveal-3d" data-emp="${i}" tabindex="0" role="button" aria-label="View profile for ${esc(o.name)}">
+        <div class="team-photo-wrap">
+          <img src="${A.off[i]}" alt="${esc(o.name)} – ${esc(o.role)}" width="560" height="700" loading="lazy">
+        </div>
+        <figcaption class="team-info">
+          <span class="team-role">${esc(o.role)}</span>
+          <h3>${esc(o.name)}</h3>
+          ${o.degree ? `<p class="team-degree">${esc(o.degree)}</p>` : ''}
+          ${(o.instagram || o.email) ? `
+            <div class="team-links">
+              ${o.instagram ? `<a class="team-link-chip" href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener">@${esc(o.instagram)}</a>` : ''}
+              ${o.email ? `<a class="team-link-chip" href="mailto:${esc(o.email)}" title="${esc(o.email)}">Email</a>` : ''}
+            </div>
+          ` : ''}
+        </figcaption>
+      </figure>
+    `;
+
+    container.innerHTML = ['m', 'f'].map(g => `
+      <div class="team-row">
+        ${OFFICIALS.map((o, i) => (o.g === g ? cardHTML(o, i) : '')).join('')}
+      </div>
+    `).join('');
+
+    const openEmployeeModal = idx => {
+      const o = OFFICIALS[idx];
+      if (!o || !dlg) return;
+      $('#dlgTitle').textContent = o.name;
+      $('#dlgBody').innerHTML = `
+        <div class="emp-profile">
+          <img src="${A.off[idx]}" alt="${esc(o.name)}">
+          <div>
+            <span class="team-role">${esc(o.role)}</span>
+            <h3 style="font-size:26px;margin-top:4px">${esc(o.name)}</h3>
+            <dl>
+              <dt>Company</dt><dd>APEXORA.TECH</dd>
+              <dt>Designation</dt><dd>${esc(o.role)}</dd>
+              ${o.degree ? `<dt>Qualification</dt><dd>${esc(o.degree)}</dd>` : ''}
+              ${o.instagram ? `<dt>Instagram</dt><dd><a href="https://instagram.com/${esc(o.instagram)}" target="_blank" rel="noopener" style="color:var(--cyan)">@${esc(o.instagram)}</a></dd>` : ''}
+              ${o.email ? `<dt>Email</dt><dd><a href="mailto:${esc(o.email)}" style="color:var(--cyan)">${esc(o.email)}</a></dd>` : ''}
+            </dl>
+          </div>
+        </div>
+      `;
+      dlg.showModal();
+    };
+
+    $$('.team-card', container).forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('a')) return;
+        openEmployeeModal(Number(card.dataset.emp));
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEmployeeModal(Number(card.dataset.emp));
+        }
+      });
+    });
+  }
+
+  /* ===== 8. SECTION 4: CONTACT PAGE + EMAILJS ===== */
+  function preselectContact(serviceName, note) {
+    const sel = $('#contactServiceSelect');
+    const desc = $('#contactDesc');
+    if (sel && serviceName) {
+      const opt = [...sel.options].find(o => o.value === serviceName);
+      if (opt) sel.value = serviceName;
+    }
+    if (desc && note && !desc.value.trim()) {
+      desc.value = note;
+    }
+  }
+
+  function renderContact() {
+    const cards = $('#contactCards');
+    const footerContact = $('#footerContact');
+    const year = $('#yearSpan');
+    if (year) year.textContent = new Date().getFullYear();
+
+    if (cards && typeof CONFIG !== 'undefined') {
+      cards.innerHTML = `
+        <div class="contact-card card-3d reveal-3d">
+          <div class="contact-icon">${ico(12)}</div>
+          <small>Phone Numbers</small>
+          ${CONFIG.phones.map(p => `<a href="tel:+91${p.replace(/\D/g, '')}">${esc(p)}</a>`).join('')}
+          <button type="button" class="copy-chip" data-copy="${esc(CONFIG.phones[0])}">Copy Primary</button>
+        </div>
+        <div class="contact-card card-3d reveal-3d">
+          <div class="contact-icon">${ico(14)}</div>
+          <small>Official Email</small>
+          <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>
+          <button type="button" class="copy-chip" data-copy="${esc(CONFIG.email)}">Copy Email</button>
+        </div>
+        <div class="contact-card card-3d reveal-3d">
+          <div class="contact-icon">${ico(13)}</div>
+          <small>Instagram</small>
+          <a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a>
+        </div>
+        <div class="contact-card card-3d reveal-3d">
+          <div class="contact-icon">${ico(15)}</div>
+          <small>Location</small>
+          <a href="${esc(CONFIG.mapUrl)}" target="_blank" rel="noopener">${esc(CONFIG.location)}</a>
+        </div>
+      `;
+    }
+
+    if (footerContact && typeof CONFIG !== 'undefined') {
+      footerContact.insertAdjacentHTML('beforeend',
+        CONFIG.phones.map(p => `<a href="tel:+91${p.replace(/\D/g, '')}">${esc(p)}</a>`).join('') +
+        `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` +
+        `<a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a>` +
+        `<a href="${esc(CONFIG.mapUrl)}" target="_blank" rel="noopener">${esc(CONFIG.location)}</a>`
+      );
+    }
+  }
+
+  function initContactForm() {
+    const form = $('#contactForm');
+    if (!form) return;
+    const status = $('#contactStatus');
+    const btn = $('#contactSubmitBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = n => form[n].value.trim();
+      const rules = {
+        name: val('name').length >= 2,
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')),
+        phone: /^\+?[\d\s-]{7,16}$/.test(val('phone')),
+        service: !!val('service'),
+        desc: val('desc').length >= 10
+      };
+      const msgs = {
+        name: 'Enter your full name.',
+        email: 'Enter a valid email address.',
+        phone: 'Enter a valid phone number.',
+        service: 'Select a service.',
+        desc: 'Describe your project in at least 10 characters.'
+      };
+
+      let firstBad = null;
+      for (const k in rules) {
+        const field = form[k];
+        const errEl = field.parentElement.querySelector('.err');
+        if (errEl) errEl.textContent = rules[k] ? '' : msgs[k];
+        if (!rules[k] && !firstBad) firstBad = field;
+      }
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+
+      if (typeof emailjs === 'undefined' || !EMAILJS.publicKey) {
+        status.style.color = 'var(--crimson-bright)';
+        status.textContent = `Email sending isn't available offline. Please reach us directly at ${CONFIG.email}.`;
+        return;
+      }
+      if (btn.disabled) return;
+
+      const params = {
+        customer_name: val('name'),
+        customer_email: val('email'),
+        customer_phone: val('phone'),
+        service_required: val('service'),
+        project_description: val('desc')
+      };
+
+      btn.disabled = true;
+      const origHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="ef-spin"></span><span>Sending…</span>';
+      status.style.color = 'var(--cyan)';
+      status.textContent = '';
+
+      Promise.all([
+        emailjs.send(EMAILJS.service, EMAILJS.companyTpl, params),
+        emailjs.send(EMAILJS.service, EMAILJS.customerTpl, params)
+      ]).then(() => {
+        status.style.color = 'var(--cyan)';
+        status.textContent = `Thank you, ${params.customer_name}! Your inquiry has been received and a confirmation email is on its way to ${params.customer_email}.`;
+        form.reset();
+        showToast('Inquiry Sent!');
+      }).catch(err => {
+        console.error('EmailJS send failed:', err);
+        status.style.color = 'var(--crimson-bright)';
+        status.textContent = `Could not send right now. Please email us directly at ${CONFIG.email}.`;
+      }).finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+      });
+    });
+  }
+
+  /* ===== 9. ZENVIX PARTNER ROUTE (PRESERVED WITH GALLERY PREV/NEXT) ===== */
+  function initZenvix() {
+    const zx = $('#zx');
+    if (!zx || typeof ZX === 'undefined') return;
+
+    const zlogo = c => `<img class="${c}" src="${ZX.logo}" alt="ZENVIX logo">`;
+    const hd = t => `<div class="zhd"><h2>${t}</h2><span class="zrule"></span></div>`;
+    const zph = ZX.phones.map(p => `<a href="tel:+91${p}">${p}</a>`).join(' <span style="opacity:.5">/</span> ');
+
+    zx.innerHTML = `
+      <div class="zt"><a class="zback" href="#contact">← Back to APEXORA.TECH</a><span class="zbrand">ZENVIX</span></div>
+      <header class="zh"><div class="zw">${zlogo('zlogo')}<h1 class="zn">ZENVIX</h1><p class="zsub">Business Associate of APEXORA.TECH</p></div></header>
+      <div class="zs"><div class="zw">${hd('ABOUT ZENVIX')}<p class="zabout">${esc(ZX.about)}</p></div></div>
+      <div class="zs"><div class="zw">${hd('OUR SERVICES')}<div class="zgrid">${ZSV.map((s, i) => {
+        const p = ZP[i];
+        return `<button class="zc zsv" data-s="${i}" type="button"><div class="zim"><img src="${p[0].src}" alt="${esc(p[0].title)}" loading="lazy"></div><div class="zcb"><div class="zic">${zi(s[1])}</div><div><h3>${esc(s[0])}</h3><span class="zmore">${p.length > 1 ? p.length + ' photos' : 'View photo'}</span></div></div></button>`;
+      }).join('')}</div></div></div>
+      <div class="zs"><div class="zw">${hd('ROBOTIC ARM')}<div class="zgrid">${RA.map((r, i) => `
+        <button class="zc zsv" data-r="${i}" type="button"><div class="zim"><img src="${r.src}" alt="${esc(r.title)}" loading="lazy"></div><div class="zcb"><div class="zic">${zi(RAI)}</div><div><h3>${esc(r.title)}</h3><span class="zmore">View photo</span></div></div></button>`).join('')}</div></div></div>
+      <div class="zs"><div class="zw">${hd('OUR GALLERY')}<div class="zg">${zg}</div></div></div>
+      <div class="zs"><div class="zw">${hd('GET IN TOUCH')}<div class="zcg">
+        <div class="zc"><h3>Phone</h3>${zph}</div>
+        <div class="zc"><h3>Instagram</h3><a href="https://instagram.com/${ZX.instagram}" target="_blank" rel="noopener">@${ZX.instagram}</a></div>
+        <div class="zc"><h3>Email</h3><a href="mailto:${ZX.email}">${ZX.email}</a></div>
+        <div class="zc"><h3>Location</h3><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ZX.location)}" target="_blank" rel="noopener">${ZX.location}</a></div>
+      </div></div></div>
+      <footer class="zf"><a class="zback" href="#contact">← Back to APEXORA.TECH</a><div style="margin-top:14px">ZENVIX · Business Associate of APEXORA.TECH</div></footer>
+    `;
+
+    const zxl = document.createElement('dialog');
+    zxl.id = 'zxl';
+    zxl.innerHTML = '<button class="zxc" aria-label="Close">×</button><button class="zxn zxp" aria-label="Previous photo">‹</button><button class="zxn zxx" aria-label="Next photo">›</button><img alt=""><p style="margin:12px 0 0;color:#e8c963;font:600 18px Space Grotesk,sans-serif"></p>';
+    document.body.append(zxl);
+
+    let zList = [], zIndex = 0;
+    const zshow = () => {
+      const g = zList[zIndex];
+      zxl.querySelector('img').src = g.src;
+      zxl.querySelector('img').alt = g.title;
+      zxl.querySelector('p').textContent = g.title + (zList.length > 1 ? ` (${zIndex + 1}/${zList.length})` : '');
+      $$('.zxn', zxl).forEach(b => { b.hidden = zList.length < 2; });
+    };
+    const zstep = d => { zIndex = (zIndex + d + zList.length) % zList.length; zshow(); };
+    const zopen = (list, i = 0) => { zList = list; zIndex = i; zshow(); zxl.showModal(); };
+
+    zxl.querySelector('.zxc').addEventListener('click', () => zxl.close());
+    zxl.querySelector('.zxp').addEventListener('click', () => zstep(-1));
+    zxl.querySelector('.zxx').addEventListener('click', () => zstep(1));
+    zxl.addEventListener('click', e => { if (e.target === zxl) zxl.close(); });
+    zxl.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') zstep(-1);
+      if (e.key === 'ArrowRight') zstep(1);
+    });
+    $$('#zx .zsv[data-s]').forEach(b => b.addEventListener('click', () => zopen(ZP[+b.dataset.s])));
+    $$('#zx .zsv[data-r]').forEach(b => b.addEventListener('click', () => zopen(RA, +b.dataset.r)));
+    $$('#zx .zgi[data-i]').forEach(b => b.addEventListener('click', () => zopen(ZX.gallery, +b.dataset.i)));
+
+    const baseTitle = document.title;
+    const route = () => {
+      const on = location.hash === '#zenvix';
+      zx.hidden = !on;
+      document.body.classList.toggle('zxo', on);
+      document.title = on ? 'ZENVIX – Business Associate of APEXORA.TECH' : baseTitle;
+      if (on) { zx.scrollTop = 0; zx.focus({ preventScroll: true }); }
+    };
+    addEventListener('hashchange', route);
+    route();
+    addEventListener('keydown', e => {
+      const dlg = $('#detailDialog');
+      if (e.key === 'Escape' && !zx.hidden && !zxl.open && (!dlg || !dlg.open)) {
+        location.hash = '#contact';
+      }
+    });
+  }
+
+  /* ===== INITIALIZE ===== */
+  initBg3d();
+  initNav();
+  initClickEvents();
+  const anchorPromise = initScrollTheater();
+  initLoader(anchorPromise);
+  renderCoreServices();
+  renderPricing();
+  initCatalog();
+  renderTeam();
+  renderContact();
+  initContactForm();
+  initZenvix();
+  initReveals();
+  bind3DTilt();
+})();
