@@ -328,12 +328,12 @@
 
   /* ===== 4. FULL-SCREEN 3D SCROLL VIDEO THEATER (NO SIDE CARD) ===== */
   const VIDEO_STAGES = [
-    { range: [0, 0.14], chapter: -1, tag: '00 // TECH SOLUTIONS' },
-    { range: [0.14, 0.33], chapter: 0, tag: '01 // WEB DEVELOPMENT' },
-    { range: [0.33, 0.49], chapter: 1, tag: '02 // MOBILE APP DEV' },
-    { range: [0.49, 0.67], chapter: 2, tag: '03 // APK PACKAGING & DEPLOYMENT' },
-    { range: [0.67, 0.84], chapter: 3, tag: '04 // GAME DEVELOPMENT' },
-    { range: [0.84, 1.01], chapter: 4, tag: '05 // COMPLETE DEV SOLUTIONS' }
+    { range: [0, 0.19], chapter: -1, tag: '00 // IMAGINE. INNOVATE. INSPIRE.' },
+    { range: [0.19, 0.44], chapter: 0, tag: '01 // WEB DEVELOPMENT' },
+    { range: [0.44, 0.67], chapter: 1, tag: '02 // ANDROID & iOS APP DEV' },
+    { range: [0.67, 0.77], chapter: 2, tag: '03 // APK DEPLOYMENT' },
+    { range: [0.77, 0.90], chapter: 3, tag: '04 // 2D & 3D GAME DEVELOPMENT' },
+    { range: [0.90, 1.01], chapter: 4, tag: '05 // APEXORA.TECH FINALE' }
   ];
 
   function initScrollTheater() {
@@ -349,8 +349,8 @@
 
     if (!theater || !canvas) return Promise.resolve();
     const ctx = canvas.getContext('2d');
-    const TOTAL_FRAMES = 360;
-    const DURATION = 15.0;
+    const TOTAL_FRAMES = 492;
+    const DURATION = 41.0;
     const frames = new Array(TOTAL_FRAMES);
     const loaded = new Array(TOTAL_FRAMES).fill(false);
 
@@ -396,7 +396,7 @@
 
     // Priority preload frame 0 + key anchor checkpoints, then stream remaining frames in gentle batches
     const anchorIndices = [0];
-    for (let i = 30; i < TOTAL_FRAMES; i += 30) anchorIndices.push(i);
+    for (let i = 40; i < TOTAL_FRAMES; i += 40) anchorIndices.push(i);
     anchorIndices.push(TOTAL_FRAMES - 1);
 
     const anchorPromise = Promise.all(anchorIndices.map(loadFrame)).then(() => {
@@ -405,9 +405,9 @@
       const pump = () => {
         const end = Math.min(TOTAL_FRAMES, cursor + batchSize);
         for (; cursor < end; cursor++) loadFrame(cursor);
-        if (cursor < TOTAL_FRAMES) setTimeout(pump, 40);
+        if (cursor < TOTAL_FRAMES) setTimeout(pump, 35);
       };
-      setTimeout(pump, 50);
+      setTimeout(pump, 40);
     });
 
     const updateHUD = progress => {
@@ -416,17 +416,17 @@
         const [a, b] = VIDEO_STAGES[i].range;
         if (progress >= a && progress < b) { stageIdx = i; break; }
       }
-      if (progress >= 0.84) stageIdx = VIDEO_STAGES.length - 1;
+      if (progress >= 0.90) stageIdx = VIDEO_STAGES.length - 1;
 
       const sec = clamp(progress * DURATION, 0, DURATION);
       if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
-      if (hudTime) hudTime.textContent = `00:${sec.toFixed(1).padStart(4, '0')} / 00:15.0`;
+      if (hudTime) hudTime.textContent = `00:${sec.toFixed(1).padStart(4, '0')} / 00:41.0`;
 
       // Smoothly dissolve opening hero overlay once scrolling begins
       if (heroOverlay) {
-        const heroOp = clamp(1 - progress / 0.08, 0, 1);
-        const heroTy = clamp(progress / 0.08, 0, 1) * -36;
-        const heroSc = 1 - clamp(progress / 0.08, 0, 1) * 0.04;
+        const heroOp = clamp(1 - progress / 0.06, 0, 1);
+        const heroTy = clamp(progress / 0.06, 0, 1) * -36;
+        const heroSc = 1 - clamp(progress / 0.06, 0, 1) * 0.04;
         heroOverlay.style.setProperty('--hero-op', heroOp.toFixed(3));
         heroOverlay.style.setProperty('--hero-ty', `${heroTy.toFixed(1)}px`);
         heroOverlay.style.setProperty('--hero-sc', heroSc.toFixed(3));
@@ -456,10 +456,10 @@
         currentFrame = targetFrame;
       } else {
         const diff = targetFrame - currentFrame;
-        let step = diff * 0.065;
+        let step = diff * 0.06;
         // Cap max manual scroll step so details remain crisp & easy to read even on fast wheel flicks
         if (performance.now() > chapterJumpUntil) {
-          step = clamp(step, -1.65, 1.65);
+          step = clamp(step, -1.5, 1.5);
         }
         currentFrame += step;
         if (Math.abs(targetFrame - currentFrame) < 0.04) currentFrame = targetFrame;
@@ -477,7 +477,7 @@
     };
     requestAnimationFrame(tick);
 
-    const chapterTargets = [0.22, 0.40, 0.58, 0.75, 0.92];
+    const chapterTargets = [0.37, 0.63, 0.72, 0.85, 0.96];
     const jumpToChapter = cIdx => {
       chapterJumpUntil = performance.now() + 1400;
       const ratio = chapterTargets[cIdx] ?? 0.22;
@@ -513,7 +513,7 @@
     {
       tag: '01 // WEB DEVELOPMENT',
       title: 'Web Development',
-      img: 'assets/frames/frame_086.webp',
+      img: 'assets/frames/frame_192.webp',
       desc: 'High-converting landing pages, corporate sites, e-commerce stores, custom dashboards, and full-stack SaaS web applications built with modern architecture.',
       chips: ['Landing Pages', 'Business & Institutional', 'E-Commerce', 'SaaS & Dashboards', 'API Integration'],
       price: 'From ₹2,999',
@@ -522,7 +522,7 @@
     {
       tag: '02 // MOBILE APP DEV',
       title: 'Mobile App Development',
-      img: 'assets/frames/frame_139.webp',
+      img: 'assets/frames/frame_322.webp',
       desc: 'Smooth, intuitive Android & iOS applications featuring modern UI components, secure user login, real-time APIs, and responsive cloud backends.',
       chips: ['Android & iOS', 'React Native / Flutter', 'Secure Auth & DB', 'Push & Cloud Sync'],
       price: 'From ₹14,999',
@@ -531,7 +531,7 @@
     {
       tag: '03 // APK PACKAGING & DEPLOYMENT',
       title: 'APK Packaging & Deployment',
-      img: 'assets/frames/frame_202.webp',
+      img: 'assets/frames/frame_354.webp',
       desc: 'Rapid Website-to-App engineering that wraps your live responsive platform in a native Android container with custom icon, splash screen, and tested APK delivery.',
       chips: ['Website-to-App', 'Launcher Icon & Splash', 'Responsive WebView', 'Signed APK Build'],
       price: 'From ₹4,999',
@@ -540,7 +540,7 @@
     {
       tag: '04 // GAME DEVELOPMENT',
       title: 'Game Development',
-      img: 'assets/frames/frame_254.webp',
+      img: 'assets/frames/frame_420.webp',
       desc: 'Full-scale interactive 2D, 3D, and WebGL games complete with character mechanics, custom worlds, game HUDs, minimaps, and multi-platform controller support.',
       chips: ['2D & 3D Worlds', 'RPG / Arcade Mechanics', 'Interactive HUD & FX', 'WebGL / Mobile APK'],
       price: 'From ₹9,999',

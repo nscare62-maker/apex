@@ -551,7 +551,7 @@ button {
 .scroll-theater {
   position: relative;
   width: 100%;
-  height: 960vh;
+  height: 1350vh;
 }
 
 .theater-sticky {
@@ -1905,7 +1905,7 @@ body.zxo { overflow: hidden; }
     display: grid;
   }
   .scroll-theater {
-    height: 760vh;
+    height: 1050vh;
   }
   .video-services-grid {
     grid-template-columns: 1fr;
