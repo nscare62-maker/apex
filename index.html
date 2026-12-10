@@ -72,75 +72,16 @@
 
 <main>
   <!-- =========================================================
-       SECTION 1: FULL-SCREEN 3D SCROLL VIDEO + SERVICES
+       SECTION 1: PURE FULL-SCREEN 3D SCROLL VIDEO (UNOBSTRUCTED)
        ========================================================= -->
   <section id="services" class="section-services">
-    <!-- Full-Screen 100vw x 100vh 3D Scroll-Scrubbed Video Theater (No Side Card) -->
     <div class="scroll-theater" id="videoStage">
       <div class="theater-sticky">
         <div class="viewport-3d" id="viewport3d">
           <canvas id="videoCanvas" width="848" height="478" aria-label="APEXORA.TECH 3D Services Fullscreen Scroll Animation"></canvas>
           <div class="viewport-vignette" aria-hidden="true"></div>
         </div>
-
-        <!-- Opening Hero Overlay (smoothly fades out as user scrolls through full-screen video) -->
-        <div class="hero-overlay" id="heroOverlay">
-          <div class="hero-pill">
-            <span class="pulse-dot"></span>
-            <span>FULL-SCREEN 3D INTERACTIVE SHOWCASE</span>
-          </div>
-          <h1 class="hero-title">
-            YOUR VISION.
-            <span class="gradient-text">OUR INNOVATION.</span>
-          </h1>
-          <p class="hero-sub">
-            Scroll to explore <strong>APEXORA.TECH</strong> services in 3D — Web Development, Mobile App Dev, APK Packaging &amp; Deployment, and Game Development.
-          </p>
-          <div class="hero-cta">
-            <button class="btn btn-primary" id="startScrollTourBtn" type="button">
-              <span>Explore 3D Services</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-            </button>
-            <a class="btn btn-glass" href="#pricing">View Price Details</a>
-          </div>
-        </div>
-
-        <!-- Minimal Translucent Bottom Dock (Scroll-Driven Only) -->
-        <div class="theater-bottom-dock">
-          <div class="dock-top-row">
-            <div class="hud-badge">
-              <span class="mono" id="hudStageTag">00 // IMAGINE. INNOVATE. INSPIRE.</span>
-              <span class="hud-sep">·</span>
-              <span class="mono" id="hudTimecode">00:00.0 / 00:41.0</span>
-            </div>
-            <div class="dock-actions">
-              <span class="click-hint mono">SCROLL TO ANIMATE · CLICK STAGE TO JUMP</span>
-            </div>
-          </div>
-
-          <div class="video-progress-bar" aria-hidden="true">
-            <span id="videoProgressFill"></span>
-          </div>
-
-          <div class="chapter-bar" role="tablist" aria-label="Video Service Chapters">
-            <button class="chapter-pill" data-chapter="0" type="button"><span>01</span> Web Development</button>
-            <button class="chapter-pill" data-chapter="1" type="button"><span>02</span> Android &amp; iOS Apps</button>
-            <button class="chapter-pill" data-chapter="2" type="button"><span>03</span> APK Deployment</button>
-            <button class="chapter-pill" data-chapter="3" type="button"><span>04</span> 2D &amp; 3D Game Dev</button>
-            <button class="chapter-pill" data-chapter="4" type="button"><span>05</span> Brand Finale</button>
-          </div>
-        </div>
       </div>
-    </div>
-
-    <!-- Detailed Video Services Cards -->
-    <div class="wrap section-block" id="videoServicesGrid">
-      <div class="section-head reveal-3d">
-        <span class="eyebrow mono">01 // SERVICES IN THE VIDEO</span>
-        <h2>Complete Dev Solutions Under One Roof</h2>
-        <p class="lead">Every core capability showcased in our 3D reel—engineered with production architecture, clean UI, and transparent scope.</p>
-      </div>
-      <div class="video-services-grid" id="coreServicesContainer"></div>
     </div>
   </section>
 

@@ -123,26 +123,30 @@
     });
   }
 
-  /* ===== 2. PREMIUM ELEGANT AURORA + 3D BOKEH DEPTH BACKDROP (NO GRID LINES) ===== */
+  /* ===== 2. PREMIUM ELEGANT AURORA + 3D BOKEH DEPTH BACKDROP (NO GRID LINES, ZERO VIDEO-STAGE OVERDRAW) ===== */
   function initBg3d() {
     const canvas = $('#bg3d');
+    const videoStage = $('#videoStage');
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w = 0, h = 0;
     let mx = 0, my = 0, tx = 0, ty = 0, scrollRatio = 0;
+    let stageLimitY = 0;
+    let docH = 1;
+    let lastDraw = 0;
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = w;
+      canvas.height = h;
+      docH = Math.max(1, document.documentElement.scrollHeight - h);
+      stageLimitY = videoStage ? Math.max(0, videoStage.offsetHeight - h * 0.2) : 0;
     };
     resize();
     addEventListener('resize', resize, { passive: true });
 
-    const count = prefersReduced ? 18 : 44;
+    const count = prefersReduced ? 16 : 38;
     const orbs = Array.from({ length: count }, (_, i) => ({
       x: (Math.random() - 0.5) * 2.2,
       y: (Math.random() - 0.5) * 1.9,
@@ -155,23 +159,27 @@
 
     if (!isTouch && !prefersReduced) {
       addEventListener('pointermove', e => {
-        tx = (e.clientX / window.innerWidth - 0.5) * 0.22;
-        ty = (e.clientY / window.innerHeight - 0.5) * 0.16;
+        tx = (e.clientX / w - 0.5) * 0.22;
+        ty = (e.clientY / h - 0.5) * 0.16;
       }, { passive: true });
     }
 
     let t = 0;
-    const draw = () => {
-      t += 0.008;
-      mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
+    const draw = (now = 0) => {
+      if (!prefersReduced) requestAnimationFrame(draw);
 
-      const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      // Skip painting behind opaque full-screen video stage to eliminate GPU double-draw lag
+      if (videoStage && window.scrollY < stageLimitY) return;
+      if (now && now - lastDraw < 32) return;
+      lastDraw = now;
+
+      t += 0.014;
+      mx += (tx - mx) * 0.08;
+      my += (ty - my) * 0.08;
       scrollRatio = window.scrollY / docH;
 
       ctx.clearRect(0, 0, w, h);
 
-      // Volumetric drifting silk aurora glows (zero grid lines)
       const auroras = [
         {
           cx: w * (0.28 + Math.sin(t * 0.55) * 0.12 - mx * 0.35),
@@ -205,11 +213,10 @@
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Elegant floating 3D bokeh light spheres & fine stardust
       const fov = Math.min(w, h) * 0.9;
       for (const p of orbs) {
         if (!prefersReduced) {
-          p.z -= 0.00085;
+          p.z -= 0.0014;
           if (p.z <= 0.18) p.z = 1.65;
         }
         const driftX = Math.sin(t + p.phase) * 0.025;
@@ -239,10 +246,8 @@
           ctx.fill();
         }
       }
-
-      if (!prefersReduced) requestAnimationFrame(draw);
     };
-    draw();
+    draw(0);
   }
 
   /* ===== 3. NAVIGATION, SCROLL PROGRESS & REVEAL OBSERVER ===== */
@@ -267,23 +272,48 @@
       });
     });
 
-    const onScroll = () => {
+    let cachedDocH = 1;
+    let cachedTops = [];
+    let lastSection = '';
+    let navTicking = false;
+
+    const measureNav = () => {
+      cachedDocH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      cachedTops = sections.map(sec => ({ id: sec.id, top: sec.offsetTop }));
+    };
+    measureNav();
+    addEventListener('resize', measureNav, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(measureNav).observe(document.body);
+    }
+
+    const updateNav = () => {
+      navTicking = false;
       const y = window.scrollY;
-      const docH = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      rail.style.width = `${clamp((y / docH) * 100, 0, 100).toFixed(2)}%`;
+      rail.style.transform = `scaleX(${clamp(y / cachedDocH, 0, 1).toFixed(4)})`;
       nav.classList.toggle('scrolled', y > 24);
 
-      let current = sections[0]?.id || 'services';
+      let current = cachedTops[0]?.id || 'services';
       const probe = y + innerHeight * 0.34;
-      for (const sec of sections) {
-        if (sec.offsetTop <= probe) current = sec.id;
+      for (const sec of cachedTops) {
+        if (sec.top <= probe) current = sec.id;
       }
-      links.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
-      mLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+      if (current !== lastSection) {
+        lastSection = current;
+        links.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+        mLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === current));
+      }
+    };
+
+    const onScroll = () => {
+      if (!navTicking) {
+        navTicking = true;
+        requestAnimationFrame(updateNav);
+      }
     };
 
     addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    updateNav();
   }
 
   function initReveals() {
@@ -326,253 +356,123 @@
     });
   }
 
-  /* ===== 4. FULL-SCREEN 3D SCROLL VIDEO THEATER (NO SIDE CARD) ===== */
-  const VIDEO_STAGES = [
-    { range: [0, 0.19], chapter: -1, tag: '00 // IMAGINE. INNOVATE. INSPIRE.' },
-    { range: [0.19, 0.44], chapter: 0, tag: '01 // WEB DEVELOPMENT' },
-    { range: [0.44, 0.67], chapter: 1, tag: '02 // ANDROID & iOS APP DEV' },
-    { range: [0.67, 0.77], chapter: 2, tag: '03 // APK DEPLOYMENT' },
-    { range: [0.77, 0.90], chapter: 3, tag: '04 // 2D & 3D GAME DEVELOPMENT' },
-    { range: [0.90, 1.01], chapter: 4, tag: '05 // APEXORA.TECH FINALE' }
-  ];
-
+  /* ===== 4. PURE FULL-SCREEN 3D SCROLL VIDEO ENGINE (PRE-DECODED BITMAPS + ON-DEMAND RAF) ===== */
   function initScrollTheater() {
     const theater = $('#videoStage');
-    const viewport3d = $('#viewport3d');
     const canvas = $('#videoCanvas');
-    const heroOverlay = $('#heroOverlay');
-    const startTourBtn = $('#startScrollTourBtn');
-    const progressFill = $('#videoProgressFill');
-    const hudStageTag = $('#hudStageTag');
-    const hudTime = $('#hudTimecode');
-    const chapterPills = $$('.chapter-pill');
-
     if (!theater || !canvas) return Promise.resolve();
-    const ctx = canvas.getContext('2d');
-    const TOTAL_FRAMES = 492;
-    const DURATION = 41.0;
-    const frames = new Array(TOTAL_FRAMES);
-    const loaded = new Array(TOTAL_FRAMES).fill(false);
 
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+    const TOTAL_FRAMES = 462;
+    const bitmaps = new Array(TOTAL_FRAMES);
+    const loadingStarted = new Array(TOTAL_FRAMES).fill(false);
+    const hasBitmapApi = typeof createImageBitmap === 'function';
+
+    let totalScroll = 1;
+    let stageTop = 0;
     let targetFrame = 0;
     let currentFrame = 0;
     let lastDrawn = -1;
-    let activeStageIdx = -1;
-    let chapterJumpUntil = 0;
+    let rafId = 0;
+
+    const measure = () => {
+      stageTop = theater.offsetTop;
+      totalScroll = Math.max(1, theater.offsetHeight - innerHeight);
+    };
+    measure();
+    addEventListener('resize', measure, { passive: true });
 
     const frameUrl = idx => `assets/frames/frame_${String(idx + 1).padStart(3, '0')}.webp`;
 
     const drawNearest = idx => {
       let best = -1;
-      if (loaded[idx]) {
+      if (bitmaps[idx]) {
         best = idx;
       } else {
         for (let d = 1; d < TOTAL_FRAMES; d++) {
-          if (idx - d >= 0 && loaded[idx - d]) { best = idx - d; break; }
-          if (idx + d < TOTAL_FRAMES && loaded[idx + d]) { best = idx + d; break; }
+          if (idx - d >= 0 && bitmaps[idx - d]) { best = idx - d; break; }
+          if (idx + d < TOTAL_FRAMES && bitmaps[idx + d]) { best = idx + d; break; }
         }
       }
-      if (best !== -1 && best !== lastDrawn && frames[best]) {
-        ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height);
+      if (best !== -1 && best !== lastDrawn) {
+        ctx.drawImage(bitmaps[best], 0, 0, canvas.width, canvas.height);
         lastDrawn = best;
       }
     };
 
     const loadFrame = idx => new Promise(resolve => {
-      if (frames[idx]) return resolve();
+      if (loadingStarted[idx]) return resolve();
+      loadingStarted[idx] = true;
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
-        loaded[idx] = true;
-        if (lastDrawn === -1 || Math.abs(idx - Math.round(currentFrame)) <= 3) {
-          drawNearest(Math.round(currentFrame));
+        const done = readyTex => {
+          bitmaps[idx] = readyTex;
+          if (lastDrawn === -1 || Math.abs(idx - Math.round(currentFrame)) <= 3) {
+            drawNearest(Math.round(currentFrame));
+          }
+          resolve();
+        };
+        if (hasBitmapApi) {
+          createImageBitmap(img).then(done).catch(() => done(img));
+        } else {
+          done(img);
         }
-        resolve();
       };
       img.onerror = () => resolve();
       img.src = frameUrl(idx);
-      frames[idx] = img;
     });
 
-    // Priority preload frame 0 + key anchor checkpoints, then stream remaining frames in gentle batches
+    // Load key frames immediately, then pre-decode remaining frames smoothly without blocking scroll
     const anchorIndices = [0];
-    for (let i = 40; i < TOTAL_FRAMES; i += 40) anchorIndices.push(i);
+    for (let i = 32; i < TOTAL_FRAMES; i += 32) anchorIndices.push(i);
     anchorIndices.push(TOTAL_FRAMES - 1);
 
     const anchorPromise = Promise.all(anchorIndices.map(loadFrame)).then(() => {
       let cursor = 0;
-      const batchSize = 24;
+      const batchSize = 18;
       const pump = () => {
         const end = Math.min(TOTAL_FRAMES, cursor + batchSize);
         for (; cursor < end; cursor++) loadFrame(cursor);
-        if (cursor < TOTAL_FRAMES) setTimeout(pump, 35);
+        if (cursor < TOTAL_FRAMES) setTimeout(pump, 32);
       };
       setTimeout(pump, 40);
     });
 
-    const updateHUD = progress => {
-      let stageIdx = 0;
-      for (let i = 0; i < VIDEO_STAGES.length; i++) {
-        const [a, b] = VIDEO_STAGES[i].range;
-        if (progress >= a && progress < b) { stageIdx = i; break; }
-      }
-      if (progress >= 0.90) stageIdx = VIDEO_STAGES.length - 1;
-
-      const sec = clamp(progress * DURATION, 0, DURATION);
-      if (progressFill) progressFill.style.width = `${(progress * 100).toFixed(2)}%`;
-      if (hudTime) hudTime.textContent = `00:${sec.toFixed(1).padStart(4, '0')} / 00:41.0`;
-
-      // Smoothly dissolve opening hero overlay once scrolling begins
-      if (heroOverlay) {
-        const heroOp = clamp(1 - progress / 0.06, 0, 1);
-        const heroTy = clamp(progress / 0.06, 0, 1) * -36;
-        const heroSc = 1 - clamp(progress / 0.06, 0, 1) * 0.04;
-        heroOverlay.style.setProperty('--hero-op', heroOp.toFixed(3));
-        heroOverlay.style.setProperty('--hero-ty', `${heroTy.toFixed(1)}px`);
-        heroOverlay.style.setProperty('--hero-sc', heroSc.toFixed(3));
-        heroOverlay.classList.toggle('faded', heroOp <= 0.05);
-      }
-
-      if (stageIdx !== activeStageIdx) {
-        activeStageIdx = stageIdx;
-        const st = VIDEO_STAGES[stageIdx];
-        if (hudStageTag) hudStageTag.textContent = st.tag;
-        chapterPills.forEach(p => {
-          p.classList.toggle('active', Number(p.dataset.chapter) === st.chapter);
-        });
-      }
-    };
-
-    const getScrollProgress = () => {
-      const rect = theater.getBoundingClientRect();
-      const totalScroll = Math.max(1, theater.offsetHeight - innerHeight);
-      return clamp(-rect.top / totalScroll, 0, 1);
+    const updateTarget = () => {
+      const progress = clamp((window.scrollY - stageTop) / totalScroll, 0, 1);
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+      ensureRunning();
     };
 
     const tick = () => {
-      const progress = getScrollProgress();
-      targetFrame = progress * (TOTAL_FRAMES - 1);
+      rafId = 0;
       if (prefersReduced) {
         currentFrame = targetFrame;
       } else {
         const diff = targetFrame - currentFrame;
-        let step = diff * 0.06;
-        // Cap max manual scroll step so details remain crisp & easy to read even on fast wheel flicks
-        if (performance.now() > chapterJumpUntil) {
-          step = clamp(step, -1.5, 1.5);
-        }
-        currentFrame += step;
-        if (Math.abs(targetFrame - currentFrame) < 0.04) currentFrame = targetFrame;
+        currentFrame += diff * 0.16;
+        if (Math.abs(diff) < 0.05) currentFrame = targetFrame;
       }
 
-      const norm = currentFrame / (TOTAL_FRAMES - 1);
       drawNearest(Math.round(currentFrame));
-      updateHUD(norm);
 
-      if (!prefersReduced) {
-        const sc = 1 + Math.sin(norm * Math.PI) * 0.015;
-        canvas.style.setProperty('--stage-sc', sc.toFixed(4));
+      if (Math.abs(targetFrame - currentFrame) >= 0.05) {
+        rafId = requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-
-    const chapterTargets = [0.37, 0.63, 0.72, 0.85, 0.96];
-    const jumpToChapter = cIdx => {
-      chapterJumpUntil = performance.now() + 1400;
-      const ratio = chapterTargets[cIdx] ?? 0.22;
-      const totalScroll = Math.max(1, theater.offsetHeight - innerHeight);
-      const top = theater.getBoundingClientRect().top + window.scrollY + ratio * totalScroll;
-      window.scrollTo({ top, behavior: 'smooth' });
     };
 
-    chapterPills.forEach(btn => {
-      btn.addEventListener('click', () => jumpToChapter(Number(btn.dataset.chapter)));
-    });
+    const ensureRunning = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
 
-    if (startTourBtn) {
-      startTourBtn.addEventListener('click', () => jumpToChapter(0));
-    }
-
-    // Click anywhere directly on full-screen stage cycles to next chapter
-    if (viewport3d) {
-      viewport3d.addEventListener('click', () => {
-        const currentChapter = VIDEO_STAGES[Math.max(0, activeStageIdx)]?.chapter ?? -1;
-        const nextChapter = currentChapter < 4 ? currentChapter + 1 : 0;
-        jumpToChapter(nextChapter);
-        const targetStage = VIDEO_STAGES.find(s => s.chapter === nextChapter);
-        if (targetStage) showToast(targetStage.tag);
-      });
-    }
+    addEventListener('scroll', updateTarget, { passive: true });
+    updateTarget();
 
     return anchorPromise;
   }
 
-  /* ===== 5. CORE VIDEO SERVICES GRID ===== */
-  const CORE_SERVICES = [
-    {
-      tag: '01 // WEB DEVELOPMENT',
-      title: 'Web Development',
-      img: 'assets/frames/frame_192.webp',
-      desc: 'High-converting landing pages, corporate sites, e-commerce stores, custom dashboards, and full-stack SaaS web applications built with modern architecture.',
-      chips: ['Landing Pages', 'Business & Institutional', 'E-Commerce', 'SaaS & Dashboards', 'API Integration'],
-      price: 'From ₹2,999',
-      select: 'Web Development'
-    },
-    {
-      tag: '02 // MOBILE APP DEV',
-      title: 'Mobile App Development',
-      img: 'assets/frames/frame_322.webp',
-      desc: 'Smooth, intuitive Android & iOS applications featuring modern UI components, secure user login, real-time APIs, and responsive cloud backends.',
-      chips: ['Android & iOS', 'React Native / Flutter', 'Secure Auth & DB', 'Push & Cloud Sync'],
-      price: 'From ₹14,999',
-      select: 'Mobile App Development'
-    },
-    {
-      tag: '03 // APK PACKAGING & DEPLOYMENT',
-      title: 'APK Packaging & Deployment',
-      img: 'assets/frames/frame_354.webp',
-      desc: 'Rapid Website-to-App engineering that wraps your live responsive platform in a native Android container with custom icon, splash screen, and tested APK delivery.',
-      chips: ['Website-to-App', 'Launcher Icon & Splash', 'Responsive WebView', 'Signed APK Build'],
-      price: 'From ₹4,999',
-      select: 'APK Packaging & Deployment'
-    },
-    {
-      tag: '04 // GAME DEVELOPMENT',
-      title: 'Game Development',
-      img: 'assets/frames/frame_420.webp',
-      desc: 'Full-scale interactive 2D, 3D, and WebGL games complete with character mechanics, custom worlds, game HUDs, minimaps, and multi-platform controller support.',
-      chips: ['2D & 3D Worlds', 'RPG / Arcade Mechanics', 'Interactive HUD & FX', 'WebGL / Mobile APK'],
-      price: 'From ₹9,999',
-      select: 'Game Development'
-    }
-  ];
-
-  function renderCoreServices() {
-    const el = $('#coreServicesContainer');
-    if (!el) return;
-    el.innerHTML = CORE_SERVICES.map(s => `
-      <article class="vservice-card card-3d reveal-3d">
-        <div class="vservice-media">
-          <span class="vservice-tag">${esc(s.tag)}</span>
-          <img src="${s.img}" alt="${esc(s.title)} showcase frame" loading="lazy">
-        </div>
-        <div class="vservice-body">
-          <h3>${esc(s.title)}</h3>
-          <p>${esc(s.desc)}</p>
-          <div class="chip-list">
-            ${s.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}
-          </div>
-          <div class="vservice-foot">
-            <span>${esc(s.price)}</span>
-            <a class="btn btn-glass btn-sm" href="#pricing" data-select-service="${esc(s.select)}">View Price Details</a>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  /* ===== 6. SECTION 2: FEATURED PRICING + FULL CATALOG ===== */
+  /* ===== 5. SECTION 2: FEATURED PRICING + FULL CATALOG ===== */
   const PRICING_PLANS = [
     {
       badge: 'WEB',
@@ -1105,7 +1005,6 @@
   initClickEvents();
   const anchorPromise = initScrollTheater();
   initLoader(anchorPromise);
-  renderCoreServices();
   renderPricing();
   initCatalog();
   renderTeam();
